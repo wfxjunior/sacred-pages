@@ -566,16 +566,9 @@ export function WordSearch({
   const expandButtonClass =
     "inline-flex h-11 items-center gap-1.5 rounded-full border border-border px-3 sm:h-8 text-[11px] font-medium uppercase tracking-[0.12em] text-muted-foreground transition hover:border-[color:var(--gold)] hover:text-foreground focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--gold)]";
 
-  // Borderless, letters-only grid: the page itself is the frame, as in a
-  // printed devotional notebook. Spacing (not rules) separates the cells.
-  // content-start is load-bearing: inside the stacked layout the grid box is
-  // stretched by its flex column, and without it align-content: stretch
-  // inflates the row tracks — cells turn into tall ovals and the grid
-  // overflows the height the wrapper computed for it. Gaps tighten on large
-  // grids (16+ words) so expert boards stay in proportion.
-  const gridBaseClass = `grid select-none content-start rounded-2xl border border-border/70 bg-card shadow-[0_1px_2px_rgba(43,41,38,0.04),0_22px_44px_-32px_rgba(43,41,38,0.4)] touch-none ${
-    size >= 16 ? "gap-[3px] sm:gap-1 xl:gap-1.5" : "gap-1 sm:gap-1.5 xl:gap-2"
-  }`;
+  // Shared printed grid: single rules, square cells and no decorative frame.
+  // content-start prevents flex layouts from stretching the row tracks.
+  const gridBaseClass = "grid select-none content-start gap-0 border border-border bg-card touch-none";
 
   // Compact toolbar icon buttons: keep a comfortable 32px touch target on mobile.
   const compactIconButtonClass =
@@ -593,7 +586,7 @@ export function WordSearch({
         aria-rowcount={size}
         aria-colcount={size}
         onKeyDown={handleKeyDown}
-        className={`${gridBaseClass} ${isCompact ? "w-full flex-none content-start p-2.5" : "p-3 sm:p-4 xl:p-5"} ${
+        className={`${gridBaseClass} ${isCompact ? "w-full flex-none content-start" : ""} ${
           isExpanded
             ? "h-full max-h-full w-auto max-w-full flex-none place-self-center"
             : ""
@@ -672,7 +665,7 @@ export function WordSearch({
                 }}
                 data-r={r}
                 data-c={c}
-                className={`flex aspect-square min-h-0 items-center justify-center rounded-[18%] font-serif font-normal uppercase leading-none tracking-[0.02em] transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--gold)] focus-visible:ring-offset-1 focus-visible:ring-offset-[var(--card)] focus-visible:z-10 focus-visible:relative ${
+                className={`flex aspect-square min-h-0 items-center justify-center rounded-none font-sans font-normal uppercase leading-none tracking-normal transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--gold)] focus-visible:ring-inset focus-visible:z-10 focus-visible:relative ${
                   recently && !reducedMotion ? "animate-[cell-pop_0.4s_ease-out]" : ""
                 }`}
                 style={{
@@ -680,7 +673,9 @@ export function WordSearch({
                   // The letter is sized from the grid's own width, so it always
                   // sits at roughly half a cell — square boxes with breathing
                   // room, like the notebook on the home page.
-                  fontSize: `clamp(${isCompact ? 12 : 10}px, ${((isCompact ? 56 : 50) / size).toFixed(2)}cqw, 32px)`,
+                  fontSize: `clamp(10px, ${(52 / size).toFixed(2)}cqw, 28px)`,
+                  borderRight: c < row.length - 1 ? "1px solid var(--border)" : undefined,
+                  borderBottom: r < grid.cells.length - 1 ? "1px solid var(--border)" : undefined,
                   color:
                     isFound || inActive
                       ? "var(--foreground)"
@@ -691,14 +686,14 @@ export function WordSearch({
                       ? `color-mix(in oklab, ${selectionColor} 26%, transparent)`
                       : revealColorValue
                         ? `color-mix(in oklab, ${revealColorValue} 18%, transparent)`
-                        : "color-mix(in oklab, var(--secondary) 45%, transparent)",
+                        : "transparent",
                   outline: inActive
                     ? `1.5px solid color-mix(in oklab, ${selectionColor} 60%, transparent)`
                     : isFound
                       ? `1px solid color-mix(in oklab, ${foundColorValue} 45%, transparent)`
                       : revealColorValue
                         ? `1px dashed color-mix(in oklab, ${revealColorValue} 45%, transparent)`
-                        : `1px solid color-mix(in oklab, var(--border) 45%, transparent)`,
+                        : "none",
                   outlineOffset: inActive ? "-1px" : undefined,
                 }}
 
