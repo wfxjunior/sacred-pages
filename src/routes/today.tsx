@@ -151,7 +151,7 @@ function Today() {
   if (loading) return <TodaySkeleton />;
 
   return (
-    <AppShell mainClassName="p-0 md:px-10 md:py-6">
+    <AppShell mainClassName="px-0 pt-0 md:px-10 md:py-6">
       {/* Desktop layout */}
       <div className="mx-auto hidden w-full max-w-[1360px] md:flex md:h-[calc(100dvh-3rem)] md:min-h-[680px] md:flex-col md:gap-6 md:overflow-hidden">
         {/* Header — title, reference, difficulty and reading time only (max 96px) */}
@@ -214,7 +214,9 @@ function Today() {
         {/* Reading spread — puzzle as the hero, scripture panel beside it */}
         <div
           className={`grid min-h-0 flex-1 gap-5 xl:gap-8 ${
-            panelHidden ? "xl:grid-cols-1" : "xl:grid-cols-[minmax(0,1fr)_minmax(430px,520px)]"
+            panelHidden
+              ? "xl:grid-cols-1"
+              : "xl:grid-cols-[minmax(0,1fr)_minmax(340px,400px)] 2xl:grid-cols-[minmax(0,1fr)_minmax(430px,520px)]"
           }`}
         >
           <div className="flex min-h-0 min-w-0 justify-center overflow-y-auto">
@@ -270,7 +272,7 @@ function Today() {
           </Button>
         </div>
 
-        <div className="min-h-0 flex-1 px-3 pb-2">
+        <div className="min-h-0 flex-1 px-2 pb-2">
           <WordSearch
             key={`${puzzleSession}:${difficulty}`}
             words={TODAY.words}
@@ -306,11 +308,11 @@ function MobileHeader({
   return (
     <div className="flex items-center justify-between gap-3 border-b border-border/60 px-4 py-3">
       <div className="min-w-0">
-        <p className="text-[10px] uppercase tracking-[0.2em]" style={{ color: "var(--walnut)" }}>
+        <p className="text-xs uppercase tracking-[0.18em]" style={{ color: "var(--walnut)" }}>
           {TODAY.reference}
         </p>
         <p className="mt-0.5 truncate font-serif text-lg leading-tight">{TODAY.title}</p>
-        <p className="mt-0.5 text-[10px] text-muted-foreground">
+        <p className="mt-0.5 text-xs text-muted-foreground">
           {wordCount} {t(wordCount === 1 ? "today.word" : "today.words")} · {difficultyLabel}
         </p>
       </div>
@@ -334,7 +336,7 @@ function MobileHeader({
 
 function TodaySkeleton() {
   return (
-    <AppShell mainClassName="p-0 md:px-10 md:py-12">
+    <AppShell mainClassName="px-0 pt-0 md:px-10 md:py-12">
       <div className="mx-auto max-w-6xl animate-pulse space-y-8 px-4 py-6 md:px-0 md:py-0">
         <div className="space-y-3">
           <div className="h-3 w-28 rounded bg-foreground/10" />

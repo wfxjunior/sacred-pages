@@ -1,5 +1,5 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
-import { SiteLayout } from "@/components/site/SiteLayout";
+import { ReaderShell } from "@/components/site/ReaderShell";
 import { CollectionCard } from "@/components/site/CollectionCard";
 import { useCatalogCollections } from "@/lib/content/catalog";
 import { useCollectionProgressMap } from "@/lib/journey/hooks";
@@ -144,8 +144,8 @@ function CollectionsPage() {
   };
 
   return (
-    <SiteLayout>
-      <div className="mx-auto max-w-7xl px-5 py-12 sm:px-6 md:py-20">
+    <ReaderShell>
+      <div className="reader-page mx-auto max-w-7xl px-5 py-12 sm:px-6 md:py-20">
         <header className="max-w-2xl">
           <p
             className="text-[11px] font-semibold uppercase tracking-[0.22em]"
@@ -216,7 +216,7 @@ function CollectionsPage() {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 gap-3 p-3 sm:grid-cols-3 sm:p-4">
+          <div className="grid grid-cols-3 gap-2 p-3 sm:gap-3 sm:p-4">
             <FilterGroup
               label={t("coll.filter.difficulty")}
               value={difficulty}
@@ -297,7 +297,7 @@ function CollectionsPage() {
           </div>
         )}
       </div>
-    </SiteLayout>
+    </ReaderShell>
   );
 }
 
@@ -317,7 +317,7 @@ function FilterGroup({
   return (
     <label className="flex min-w-0 flex-col gap-1.5">
       <span
-        className="text-[10px] font-semibold uppercase tracking-[0.18em]"
+        className="truncate text-[10px] font-semibold uppercase tracking-[0.12em] sm:tracking-[0.18em]"
         style={{ color: "var(--walnut)" }}
       >
         {label}

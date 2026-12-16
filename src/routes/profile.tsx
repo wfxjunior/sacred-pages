@@ -112,7 +112,7 @@ function ProfilePage() {
 
   return (
     <AppShell>
-      <div className="mx-auto max-w-5xl space-y-14">
+      <div className="mx-auto max-w-5xl space-y-8 md:space-y-14">
         {/* Stacks on phones: side-by-side put the "journeying since" line
             under the action buttons, overlapping them. */}
         <header className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
@@ -194,7 +194,7 @@ function ProfilePage() {
           </div>
         </header>
 
-        <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <section className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
           <Stat
             label={t("profile.stat.currentStreak")}
             value={signedIn ? `${summary.currentRun}` : "—"}

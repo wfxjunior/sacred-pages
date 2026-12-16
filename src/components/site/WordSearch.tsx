@@ -680,7 +680,7 @@ export function WordSearch({
                   // The letter is sized from the grid's own width, so it always
                   // sits at roughly half a cell — square boxes with breathing
                   // room, like the notebook on the home page.
-                  fontSize: `clamp(9px, ${(46 / size).toFixed(2)}cqw, 30px)`,
+                  fontSize: `clamp(${isCompact ? 11 : 9}px, ${((isCompact ? 54 : 46) / size).toFixed(2)}cqw, 30px)`,
                   color:
                     isFound || inActive
                       ? "var(--foreground)"
@@ -1138,7 +1138,7 @@ export function WordSearch({
           </div>
         </div>
 
-        <aside className="flex w-full flex-none flex-col gap-4 self-stretch md:min-h-0 md:w-[164px] lg:w-[180px] xl:w-[220px]">
+        <aside className="flex w-full flex-none flex-col gap-4 self-stretch md:min-h-0 md:w-[164px] lg:w-[180px] 2xl:w-[220px]">
           {isComplete && completionBanner}
           <div className="flex flex-col rounded-xl border border-border bg-card p-4 shadow-[0_1px_2px_rgba(43,41,38,0.04)] md:min-h-0 md:flex-1 md:p-5">
             <div className="mb-3 border-b border-border/60 pb-3">
@@ -1349,7 +1349,7 @@ export function WordSearch({
       {compact && (
         <div className="flex w-full min-w-0 flex-none flex-col gap-2 overflow-visible pb-2">
           {isComplete && completionBanner}
-          <div className="flex w-full min-w-0 items-center gap-2 rounded-full border border-border/60 bg-card/90 px-3 py-1.5 text-[10px] uppercase tracking-wider">
+          <div className="flex w-full min-w-0 items-center gap-2 rounded-full border border-border/60 bg-card/90 px-3 py-1.5 text-xs uppercase tracking-wider">
             <span className="shrink-0 text-muted-foreground">{t("wordsearch.words")}</span>
             <div className="h-1 min-w-6 flex-1 overflow-hidden rounded-full bg-secondary">
               <div
@@ -1398,7 +1398,7 @@ export function WordSearch({
             </button>
           </div>
           <ul
-            className="grid w-full grid-cols-[repeat(auto-fill,minmax(84px,1fr))] gap-1.5"
+            className="grid w-full grid-cols-[repeat(auto-fill,minmax(104px,1fr))] gap-1.5"
             aria-label={`${t("wordsearch.wordsListLabel")} — ${found.length}/${playableWords.length}`}
           >
             {playableWords.map(({ display: w, normalized }) => {
@@ -1408,7 +1408,7 @@ export function WordSearch({
                 <li
                   key={w}
                   aria-label={`${w}${done ? `, ${t("wordsearch.cellFound")}` : ""}`}
-                  className={`flex min-h-10 min-w-0 items-center justify-center gap-1 rounded-full border px-2 py-1 text-[9px] sm:min-h-0 font-medium uppercase tracking-wider transition ${
+                  className={`flex min-h-10 min-w-0 items-center justify-center gap-1 rounded-full border px-2 py-1 text-xs sm:min-h-0 font-medium uppercase tracking-wide transition ${
                     done
                       ? "border-transparent line-through"
                       : "border-border/60 bg-background/70 text-muted-foreground"

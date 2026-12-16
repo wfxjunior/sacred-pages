@@ -1,3 +1,4 @@
+import { cn } from "@/lib/utils";
 import { Link, useRouterState } from "@tanstack/react-router";
 import { useEffect, useState, type ReactNode } from "react";
 import { useI18n } from "@/lib/i18n";
@@ -164,7 +165,10 @@ export function AppShell({
             </div>
           </header>
           <main
-            className={`app-page-transition min-w-0 flex-1 px-6 pb-[calc(6rem+env(safe-area-inset-bottom))] pt-6 md:px-10 md:py-12 md:pb-12 ${mainClassName ?? ""}`}
+            className={cn(
+              "app-main app-page-transition min-w-0 flex-1 px-4 pb-[calc(6rem+env(safe-area-inset-bottom))] pt-5 md:px-10 md:py-12",
+              mainClassName,
+            )}
             key={pathname}
           >
             {children}

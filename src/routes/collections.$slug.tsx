@@ -127,7 +127,7 @@ function CollectionDetail() {
 
   return (
     <CollectionShell>
-      <article className="pb-24">
+      <article className="reader-bleed pb-24">
         {/* Hero */}
         <header
           className="relative overflow-hidden border-b border-border"
