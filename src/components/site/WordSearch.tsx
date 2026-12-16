@@ -588,7 +588,7 @@ export function WordSearch({
         onKeyDown={handleKeyDown}
         className={`${gridBaseClass} ${isCompact ? "w-full flex-none content-start" : ""} ${
           isExpanded
-            ? "h-full max-h-full w-auto max-w-full flex-none place-self-center"
+            ? "h-auto max-h-full max-w-full flex-none place-self-center"
             : ""
         }`}
         style={{
@@ -603,6 +603,7 @@ export function WordSearch({
                 gridTemplateRows: `repeat(${Math.max(grid.cells.length, 1)}, minmax(0, 1fr))`,
               }
             : {}),
+          ...(isExpanded ? { width: "min(100cqw, 100cqh)" } : {}),
           containerType: "inline-size",
           touchAction: "none",
           WebkitUserSelect: "none",
@@ -748,7 +749,7 @@ export function WordSearch({
       </div>
 
       <ul
-        className="grid grid-cols-2 gap-1.5 lg:grid-cols-1"
+        className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-1"
         aria-label={`${t("wordsearch.wordsListLabel")} — ${found.length}/${playableWords.length}`}
       >
         {playableWords.map(({ display: w, normalized }) => {
@@ -758,7 +759,7 @@ export function WordSearch({
             <li
               key={w}
               aria-label={`${w}${done ? `, ${t("wordsearch.cellFound")}` : ""}`}
-              className={`flex min-h-8 min-w-0 items-center gap-2 rounded-lg px-2.5 py-1 font-serif text-[10px] uppercase tracking-[0.12em] transition sm:text-[11px] ${
+              className={`flex min-h-8 min-w-0 items-center gap-2 rounded-md px-2.5 py-2 font-sans text-sm uppercase tracking-wide transition ${
                 done ? "line-through opacity-70" : "text-foreground"
               }`}
               style={{
@@ -775,7 +776,7 @@ export function WordSearch({
                   style={{ background: `color-mix(in oklab, ${color} 55%, transparent)` }}
                 />
               )}
-              <span className="truncate">{w}</span>
+              <span className="min-w-0 break-words">{w}</span>
             </li>
           );
         })}
@@ -1493,65 +1494,20 @@ export function WordSearch({
             )}
 
 
-            <div className="flex min-h-0 flex-1 flex-col overflow-hidden lg:flex-row lg:items-center lg:justify-center lg:gap-8 lg:px-8">
+            <div className="mx-auto flex min-h-0 w-full max-w-[1440px] flex-1 flex-col overflow-hidden lg:flex-row lg:gap-8 lg:px-8 lg:py-6">
               {/* The grid owns all leftover height and squares itself to it,
                   so it always renders at the maximum resolution available. */}
-              <div className="grid min-h-0 flex-1 place-items-center overflow-hidden px-2 py-2 sm:px-4 sm:py-3">
+              <div className="grid min-h-0 flex-1 place-items-center overflow-hidden border-[8px] border-transparent sm:border-[12px]"
+                style={{ containerType: "size" }}>
                 {renderGrid(expandedGridRef, "expanded")}
               </div>
 
-              {/* Mobile: a compact word dock pinned under the grid. */}
-              <div className="shrink-0 border-t border-border/50 bg-[color-mix(in_oklab,var(--card)_70%,transparent)] px-3 pb-3 pt-2 backdrop-blur lg:hidden">
-                <div className="mb-1.5 flex items-center justify-between gap-3">
-                  <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-muted-foreground">
-                    {t("wordsearch.wordsToFind")}
-                  </p>
-                  <button
-                    type="button"
-                    onClick={() => setRevealed((v) => !v)}
-                    aria-pressed={revealed}
-                    className="inline-flex h-7 items-center gap-1 rounded-full border border-border px-2.5 text-[10px] font-medium uppercase tracking-[0.14em] text-muted-foreground transition active:scale-95"
-                  >
-                    {revealed ? <EyeOff className="h-3 w-3" /> : <Eye className="h-3 w-3" />}
-                    {revealed ? t("wordsearch.hide") : t("wordsearch.reveal")}
-                  </button>
-                </div>
-                <ul
-                  className="flex max-h-[4.5rem] flex-wrap gap-1.5 overflow-y-auto"
-                  aria-label={`${t("wordsearch.wordsListLabel")} — ${found.length}/${playableWords.length}`}
-                >
-                  {playableWords.map(({ display: w, normalized }) => {
-                    const done = found.includes(normalized);
-                    const color = wordColor.get(normalized);
-                    return (
-                      <li
-                        key={`dock-${w}`}
-                        className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-1 font-serif text-[11px] uppercase tracking-[0.1em] transition ${
-                          done ? "line-through opacity-70" : "border-border/60 text-foreground"
-                        }`}
-                        style={{
-                          background: done
-                            ? `color-mix(in oklab, ${color} 16%, transparent)`
-                            : undefined,
-                          borderColor: done
-                            ? `color-mix(in oklab, ${color} 45%, transparent)`
-                            : undefined,
-                          textDecorationColor: done ? color : undefined,
-                        }}
-                      >
-                        {done && (
-                          <Check className="h-3 w-3 shrink-0" style={{ color }} aria-hidden="true" />
-                        )}
-                        {w}
-                      </li>
-                    );
-                  })}
-                </ul>
-              </div>
-
-              <div className="hidden w-full shrink-0 pb-4 lg:block lg:w-[260px] lg:flex-none lg:max-h-[calc(100dvh-7rem)] lg:self-center lg:overflow-y-auto lg:pb-0">
+              <aside
+                aria-label={t("wordsearch.wordsToFind")}
+                className="max-h-[34dvh] shrink-0 overflow-y-auto border-t border-border bg-card px-4 py-3 lg:max-h-none lg:w-[280px] lg:border-t-0 lg:border-l lg:px-5 lg:py-4"
+              >
                 {focusPanel()}
-              </div>
+              </aside>
             </div>
 
           </div>,
