@@ -171,7 +171,7 @@ function Today() {
               {t(TODAY.words.length === 1 ? "today.word" : "today.words")}
             </p>
           </div>
-          <div className="flex w-full min-w-0 flex-wrap items-center justify-end gap-1.5 rounded-full border border-border bg-card p-1 lg:w-auto lg:flex-nowrap">
+          <div className="flex w-full min-w-0 flex-wrap items-center justify-end gap-1.5 rounded-2xl border border-border bg-card p-1 lg:w-auto lg:flex-nowrap lg:rounded-full">
             <DifficultyPicker value={difficulty} onChange={chooseDifficulty} variant="segmented" />
             <span className="mx-0.5 hidden h-5 w-px bg-border sm:block" aria-hidden />
             <HelpMenu />
@@ -213,10 +213,10 @@ function Today() {
 
         {/* Reading spread — puzzle as the hero, scripture panel beside it */}
         <div
-          className={`grid min-h-0 flex-1 gap-5 xl:gap-8 ${
+          className={`grid min-h-0 flex-1 gap-5 xl:gap-6 2xl:gap-8 ${
             panelHidden
               ? "xl:grid-cols-1"
-              : "xl:grid-cols-[minmax(0,1fr)_minmax(340px,400px)] 2xl:grid-cols-[minmax(0,1fr)_minmax(430px,520px)]"
+              : "xl:grid-cols-[minmax(0,1fr)_minmax(320px,360px)] 2xl:grid-cols-[minmax(0,1fr)_minmax(430px,520px)]"
           }`}
         >
           <div className="flex min-h-0 min-w-0 justify-center overflow-y-auto">

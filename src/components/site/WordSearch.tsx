@@ -573,7 +573,7 @@ export function WordSearch({
   // inflates the row tracks — cells turn into tall ovals and the grid
   // overflows the height the wrapper computed for it. Gaps tighten on large
   // grids (16+ words) so expert boards stay in proportion.
-  const gridBaseClass = `grid select-none content-start rounded-lg bg-transparent touch-none ${
+  const gridBaseClass = `grid select-none content-start rounded-2xl border border-border/70 bg-card shadow-[0_1px_2px_rgba(43,41,38,0.04),0_22px_44px_-32px_rgba(43,41,38,0.4)] touch-none ${
     size >= 16 ? "gap-[3px] sm:gap-1 xl:gap-1.5" : "gap-1 sm:gap-1.5 xl:gap-2"
   }`;
 
@@ -593,7 +593,7 @@ export function WordSearch({
         aria-rowcount={size}
         aria-colcount={size}
         onKeyDown={handleKeyDown}
-        className={`${gridBaseClass} ${isCompact ? "w-full flex-none content-start p-1.5" : "p-2 sm:p-3"} ${
+        className={`${gridBaseClass} ${isCompact ? "w-full flex-none content-start p-2.5" : "p-3 sm:p-4 xl:p-5"} ${
           isExpanded
             ? "h-full max-h-full w-auto max-w-full flex-none place-self-center"
             : ""
@@ -672,7 +672,7 @@ export function WordSearch({
                 }}
                 data-r={r}
                 data-c={c}
-                className={`flex aspect-square min-h-0 items-center justify-center rounded-[3px] font-serif font-normal uppercase leading-none tracking-[0.03em] transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--gold)] focus-visible:ring-offset-1 focus-visible:ring-offset-[var(--card)] focus-visible:z-10 focus-visible:relative ${
+                className={`flex aspect-square min-h-0 items-center justify-center rounded-[18%] font-serif font-normal uppercase leading-none tracking-[0.02em] transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--gold)] focus-visible:ring-offset-1 focus-visible:ring-offset-[var(--card)] focus-visible:z-10 focus-visible:relative ${
                   recently && !reducedMotion ? "animate-[cell-pop_0.4s_ease-out]" : ""
                 }`}
                 style={{
@@ -680,25 +680,25 @@ export function WordSearch({
                   // The letter is sized from the grid's own width, so it always
                   // sits at roughly half a cell — square boxes with breathing
                   // room, like the notebook on the home page.
-                  fontSize: `clamp(${isCompact ? 11 : 9}px, ${((isCompact ? 54 : 46) / size).toFixed(2)}cqw, 30px)`,
+                  fontSize: `clamp(${isCompact ? 12 : 10}px, ${((isCompact ? 56 : 50) / size).toFixed(2)}cqw, 32px)`,
                   color:
                     isFound || inActive
                       ? "var(--foreground)"
-                      : "color-mix(in oklab, var(--foreground) 70%, transparent)",
+                      : "color-mix(in oklab, var(--foreground) 84%, transparent)",
                   background: isFound
-                    ? `color-mix(in oklab, ${foundColorValue} ${inActive ? 34 : 18}%, transparent)`
+                    ? `color-mix(in oklab, ${foundColorValue} ${inActive ? 38 : 24}%, transparent)`
                     : inActive
                       ? `color-mix(in oklab, ${selectionColor} 26%, transparent)`
                       : revealColorValue
-                        ? `color-mix(in oklab, ${revealColorValue} 8%, transparent)`
-                        : "color-mix(in oklab, var(--card) 55%, transparent)",
+                        ? `color-mix(in oklab, ${revealColorValue} 18%, transparent)`
+                        : "color-mix(in oklab, var(--secondary) 45%, transparent)",
                   outline: inActive
                     ? `1.5px solid color-mix(in oklab, ${selectionColor} 60%, transparent)`
                     : isFound
                       ? `1px solid color-mix(in oklab, ${foundColorValue} 45%, transparent)`
                       : revealColorValue
                         ? `1px dashed color-mix(in oklab, ${revealColorValue} 45%, transparent)`
-                        : `1px solid color-mix(in oklab, var(--border) 75%, transparent)`,
+                        : `1px solid color-mix(in oklab, var(--border) 45%, transparent)`,
                   outlineOffset: inActive ? "-1px" : undefined,
                 }}
 
@@ -1138,9 +1138,9 @@ export function WordSearch({
           </div>
         </div>
 
-        <aside className="flex w-full flex-none flex-col gap-4 self-stretch md:min-h-0 md:w-[164px] lg:w-[180px] 2xl:w-[220px]">
+        <aside className="flex w-full flex-none flex-col gap-4 self-stretch md:max-h-full md:min-h-0 md:w-[164px] md:self-start lg:w-[180px] xl:w-[164px] 2xl:w-[220px]">
           {isComplete && completionBanner}
-          <div className="flex flex-col rounded-xl border border-border bg-card p-4 shadow-[0_1px_2px_rgba(43,41,38,0.04)] md:min-h-0 md:flex-1 md:p-5">
+          <div className="flex flex-col rounded-2xl border border-border/70 bg-card p-4 shadow-[0_1px_2px_rgba(43,41,38,0.04),0_22px_44px_-32px_rgba(43,41,38,0.4)] md:min-h-0 md:p-4">
             <div className="mb-3 border-b border-border/60 pb-3">
               <div className="flex items-start justify-between gap-3">
                 <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
@@ -1170,7 +1170,7 @@ export function WordSearch({
             </div>
 
             <ul
-              className="grid auto-rows-min grid-cols-2 gap-2 pr-1 sm:grid-cols-3 md:flex md:min-h-0 md:flex-1 md:flex-col md:overflow-y-auto"
+              className="grid auto-rows-min grid-cols-2 gap-2 pr-1 sm:grid-cols-3 md:flex md:min-h-0 md:flex-1 md:flex-col md:gap-1.5 md:overflow-y-auto 2xl:gap-2"
               aria-label={`${t("wordsearch.wordsListLabel")} — ${found.length}/${playableWords.length}`}
             >
               {playableWords.map(({ display: w, normalized }) => {
@@ -1180,7 +1180,7 @@ export function WordSearch({
                   <li
                     key={w}
                     aria-label={`${w}${done ? `, ${t("wordsearch.cellFound")}` : ""}`}
-                    className={`flex min-h-10 min-w-0 items-center gap-2 rounded-lg border px-3 py-2 font-serif text-sm uppercase tracking-[0.14em] transition ${
+                    className={`flex min-h-10 min-w-0 items-center gap-2 rounded-lg border px-3 py-2 font-serif text-sm uppercase tracking-[0.14em] transition md:min-h-9 md:py-1.5 2xl:min-h-10 2xl:py-2 ${
                       done
                         ? "border-transparent line-through"
                         : "border-border/80 bg-background/70 text-foreground"
@@ -1212,7 +1212,7 @@ export function WordSearch({
               })}
             </ul>
 
-            <div className="mt-4 grid grid-cols-2 gap-2 border-t border-border/60 pt-3">
+            <div className="mt-3 grid grid-cols-3 gap-2 border-t border-border/60 pt-3 2xl:mt-4 2xl:grid-cols-2">
               <button
                 type="button"
                 onClick={shuffleGrid}
@@ -1221,7 +1221,7 @@ export function WordSearch({
                 className="inline-flex h-11 items-center justify-center gap-1.5 rounded-lg border border-border px-2 sm:h-9 text-[10px] font-medium uppercase tracking-[0.12em] text-muted-foreground transition hover:border-[color:var(--gold)] hover:text-foreground focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--gold)]"
               >
                 <Shuffle className="h-3.5 w-3.5 shrink-0" />
-                <span className="hidden truncate xl:inline">{t("wordsearch.shuffle")}</span>
+                <span className="hidden truncate 2xl:inline">{t("wordsearch.shuffle")}</span>
               </button>
               <button
                 type="button"
@@ -1236,7 +1236,7 @@ export function WordSearch({
                 ) : (
                   <Maximize2 className="h-3.5 w-3.5 shrink-0" />
                 )}
-                <span className="hidden truncate xl:inline">
+                <span className="hidden truncate 2xl:inline">
                   {expanded ? t("wordsearch.collapse") : t("wordsearch.expand")}
                 </span>
               </button>
@@ -1246,14 +1246,14 @@ export function WordSearch({
                 aria-pressed={revealed}
                 title={revealed ? t("wordsearch.hide") : t("wordsearch.reveal")}
                 aria-label={revealed ? t("wordsearch.hide") : t("wordsearch.reveal")}
-                className="col-span-2 inline-flex h-11 items-center justify-center gap-1.5 rounded-lg border border-border px-2 sm:h-9 text-[10px] font-medium uppercase tracking-[0.12em] text-muted-foreground transition hover:border-[color:var(--gold)] hover:text-foreground focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--gold)]"
+                className="inline-flex h-11 items-center 2xl:col-span-2 justify-center gap-1.5 rounded-lg border border-border px-2 sm:h-9 text-[10px] font-medium uppercase tracking-[0.12em] text-muted-foreground transition hover:border-[color:var(--gold)] hover:text-foreground focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--gold)]"
               >
                 {revealed ? (
                   <EyeOff className="h-3.5 w-3.5 shrink-0" />
                 ) : (
                   <Eye className="h-3.5 w-3.5 shrink-0" />
                 )}
-                <span className="truncate">
+                <span className="hidden truncate 2xl:inline">
                   {revealed ? t("wordsearch.hide") : t("wordsearch.reveal")}
                 </span>
               </button>
@@ -1411,7 +1411,7 @@ export function WordSearch({
                   className={`flex min-h-10 min-w-0 items-center justify-center gap-1 rounded-full border px-2 py-1 text-xs sm:min-h-0 font-medium uppercase tracking-wide transition ${
                     done
                       ? "border-transparent line-through"
-                      : "border-border/60 bg-background/70 text-muted-foreground"
+                      : "border-border/70 bg-card text-foreground/85"
                   } ${done && !reducedMotion ? "animate-[chip-bounce_0.45s_ease-out]" : ""}`}
                   style={{
                     color: done ? "var(--ink)" : undefined,
