@@ -143,7 +143,7 @@ function PlayPage() {
                         loading="lazy"
                         width={1024}
                         height={640}
-                        className={`h-full w-full object-cover object-center transition-transform duration-[900ms] ease-out group-hover:scale-105 ${
+                        className={`h-full w-full object-cover object-center transition-transform duration-[900ms] ease-out backface-hidden group-hover:scale-[1.03] ${
                           active ? "" : "opacity-60 saturate-50"
                         }`}
                       />
@@ -210,13 +210,16 @@ function PlayPage() {
               <Link
                 key={game.id}
                 to={game.route!}
-                className="group relative flex min-h-[15rem] overflow-hidden rounded-sm border border-black/[0.03] bg-card shadow-[0_10px_30px_-15px_rgba(0,0,0,0.1)] transition-all duration-500 ease-out hover:-translate-y-2 hover:shadow-[0_30px_60px_-12px_rgba(0,0,0,0.15)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
+                className="group block rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
               >
-                {body}
-                <span
-                  aria-hidden
-                  className="absolute inset-y-0 right-0 w-1 bg-gradient-to-l from-black/[0.06] to-transparent"
-                />
+                {/* Only the inner sheet lifts, so the pointer never falls off the card. */}
+                <span className="relative flex h-full min-h-[15rem] overflow-hidden rounded-sm border border-black/[0.03] bg-card shadow-[0_10px_30px_-15px_rgba(0,0,0,0.1)] transition-[transform,box-shadow] duration-500 ease-out group-hover:-translate-y-2 group-hover:shadow-[0_30px_60px_-12px_rgba(0,0,0,0.15)]">
+                  {body}
+                  <span
+                    aria-hidden
+                    className="absolute inset-y-0 right-0 w-1 bg-gradient-to-l from-black/[0.06] to-transparent"
+                  />
+                </span>
               </Link>
             ) : (
               <div
