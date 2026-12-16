@@ -18,6 +18,7 @@ import { I18nProvider } from "../lib/i18n";
 import { ThemeProvider } from "../lib/theme";
 import { NotifPrefsProvider } from "../lib/notification-preferences";
 import { OAuthSessionBridge } from "../lib/auth/OAuthSessionBridge";
+import { OfflineNotice } from "../components/site/OfflineNotice";
 
 function NotFoundComponent() {
   return (
@@ -146,6 +147,7 @@ function RootComponent() {
           <NotifPrefsProvider>
             <PreferencesProvider>
               <OAuthSessionBridge />
+              <OfflineNotice />
               <Outlet />
               <Toaster />
             </PreferencesProvider>

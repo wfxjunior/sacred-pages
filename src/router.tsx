@@ -11,6 +11,8 @@ export const getRouter = () => {
         refetchOnWindowFocus: false,
         refetchOnReconnect: false,
         staleTime: 5 * 60_000,
+        // Offline, still ask once: the stored copy of public content answers.
+        networkMode: "offlineFirst",
       },
     },
   });
