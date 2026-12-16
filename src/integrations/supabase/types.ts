@@ -21,19 +21,20 @@ export type Database = {
           entity_type: string | null
           id: string
           idempotency_key: string
-          metadata: Json
+          metadata: NonNullable<Json>
           occurred_at: string
           type: Database["public"]["Enums"]["activity_event_type"]
           user_id: string
           version: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           entity_id?: string | null
           entity_type?: string | null
           id?: string
           idempotency_key: string
-          metadata?: Json
+          metadata?: NonNullable<Json>
           occurred_at?: string
           type: Database["public"]["Enums"]["activity_event_type"]
           user_id: string
@@ -45,7 +46,7 @@ export type Database = {
           entity_type?: string | null
           id?: string
           idempotency_key?: string
-          metadata?: Json
+          metadata?: NonNullable<Json>
           occurred_at?: string
           type?: Database["public"]["Enums"]["activity_event_type"]
           user_id?: string
@@ -59,6 +60,7 @@ export type Database = {
           created_at: string
           tag_id: string
         }
+        ComputedFields: never
         Insert: {
           collection_id: string
           created_at?: string
@@ -104,6 +106,7 @@ export type Database = {
           updated_at: string
           updated_by: string | null
         }
+        ComputedFields: never
         Insert: {
           collection_id: string
           created_at?: string
@@ -182,7 +185,9 @@ export type Database = {
           topic: string | null
           updated_at: string
           updated_by: string | null
+          collection_is_public: boolean | null
         }
+        ComputedFields: "collection_is_public"
         Insert: {
           access_level?: Database["public"]["Enums"]["access_level"]
           archived_at?: string | null
@@ -283,6 +288,7 @@ export type Database = {
           token: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           expires_at?: string
@@ -322,6 +328,7 @@ export type Database = {
           timezone: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           activity_date: string
           created_at?: string
@@ -357,6 +364,7 @@ export type Database = {
           previous_status: Database["public"]["Enums"]["content_status"] | null
           summary: string | null
         }
+        ComputedFields: never
         Insert: {
           action: string
           actor_id?: string | null
@@ -394,6 +402,7 @@ export type Database = {
           revoked_at: string | null
           token: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           created_by?: string | null
@@ -428,6 +437,7 @@ export type Database = {
           notes: string | null
           previous_status: Database["public"]["Enums"]["content_status"] | null
         }
+        ComputedFields: never
         Insert: {
           actor_id?: string | null
           created_at?: string
@@ -462,6 +472,7 @@ export type Database = {
           new_status: Database["public"]["Enums"]["content_status"]
           previous_status: Database["public"]["Enums"]["content_status"] | null
         }
+        ComputedFields: never
         Insert: {
           actor_id?: string | null
           created_at?: string
@@ -491,6 +502,7 @@ export type Database = {
           tag_id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -533,6 +545,7 @@ export type Database = {
           slug: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -559,9 +572,10 @@ export type Database = {
           entity_id: string
           entity_type: Database["public"]["Enums"]["content_entity_type"]
           id: string
-          snapshot: Json
+          snapshot: NonNullable<Json>
           version: number
         }
+        ComputedFields: never
         Insert: {
           change_summary?: string | null
           created_at?: string
@@ -569,7 +583,7 @@ export type Database = {
           entity_id: string
           entity_type: Database["public"]["Enums"]["content_entity_type"]
           id?: string
-          snapshot: Json
+          snapshot: NonNullable<Json>
           version: number
         }
         Update: {
@@ -579,7 +593,7 @@ export type Database = {
           entity_id?: string
           entity_type?: Database["public"]["Enums"]["content_entity_type"]
           id?: string
-          snapshot?: Json
+          snapshot?: NonNullable<Json>
           version?: number
         }
         Relationships: []
@@ -591,6 +605,7 @@ export type Database = {
           stripe_customer_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -617,6 +632,7 @@ export type Database = {
           updated_at: string
           updated_by: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           created_by?: string | null
@@ -665,6 +681,7 @@ export type Database = {
           journey_id: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           collection_id?: string | null
           created_at?: string
@@ -707,6 +724,7 @@ export type Database = {
           session_id: string | null
           source: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -737,6 +755,7 @@ export type Database = {
           state: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -774,6 +793,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           best_duration_ms?: number | null
           collection_id?: string | null
@@ -837,6 +857,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           abandoned_at?: string | null
           assigned_date?: string | null
@@ -917,7 +938,7 @@ export type Database = {
           created_at: string
           id: string
           is_required: boolean
-          metadata: Json
+          metadata: NonNullable<Json>
           session_id: string
           started_at: string | null
           step_order: number
@@ -926,13 +947,14 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           completed_at?: string | null
           content_version?: number | null
           created_at?: string
           id?: string
           is_required?: boolean
-          metadata?: Json
+          metadata?: NonNullable<Json>
           session_id: string
           started_at?: string | null
           step_order?: number
@@ -947,7 +969,7 @@ export type Database = {
           created_at?: string
           id?: string
           is_required?: boolean
-          metadata?: Json
+          metadata?: NonNullable<Json>
           session_id?: string
           started_at?: string | null
           step_order?: number
@@ -972,6 +994,7 @@ export type Database = {
           journey_id: string
           tag_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           journey_id: string
@@ -1020,6 +1043,7 @@ export type Database = {
           updated_at: string
           updated_by: string | null
         }
+        ComputedFields: never
         Insert: {
           completion_message?: string | null
           created_at?: string
@@ -1091,6 +1115,7 @@ export type Database = {
           translator_id: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           display_value: string
@@ -1154,6 +1179,7 @@ export type Database = {
           scripture_reference_id: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -1230,7 +1256,9 @@ export type Database = {
           theme: string | null
           updated_at: string
           updated_by: string | null
+          journey_is_public: boolean | null
         }
+        ComputedFields: "journey_is_public"
         Insert: {
           access_level?: Database["public"]["Enums"]["access_level"]
           archived_at?: string | null
@@ -1335,6 +1363,7 @@ export type Database = {
           sort_order: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           code: string
           created_at?: string
@@ -1375,6 +1404,7 @@ export type Database = {
           updated_by: string | null
           width: number | null
         }
+        ComputedFields: never
         Insert: {
           alt_text?: string | null
           archived_at?: string | null
@@ -1428,6 +1458,7 @@ export type Database = {
           updated_at: string
           version: number
         }
+        ComputedFields: never
         Insert: {
           category: Database["public"]["Enums"]["milestone_category"]
           created_at?: string
@@ -1472,6 +1503,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description: string
@@ -1515,6 +1547,7 @@ export type Database = {
           note: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -1545,6 +1578,7 @@ export type Database = {
           unit_amount: number | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           created_at?: string
@@ -1591,6 +1625,7 @@ export type Database = {
           name: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           created_at?: string
@@ -1622,6 +1657,7 @@ export type Database = {
           onboarded_at: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: string | null
           country_code?: string | null
@@ -1658,6 +1694,7 @@ export type Database = {
           start_row: number
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           end_col: number
@@ -1700,17 +1737,18 @@ export type Database = {
           id: string
           idempotency_key: string
           occurred_at: string
-          payload: Json
+          payload: NonNullable<Json>
           session_id: string
           type: Database["public"]["Enums"]["puzzle_event_type"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
           idempotency_key: string
           occurred_at?: string
-          payload?: Json
+          payload?: NonNullable<Json>
           session_id: string
           type: Database["public"]["Enums"]["puzzle_event_type"]
           user_id: string
@@ -1720,7 +1758,7 @@ export type Database = {
           id?: string
           idempotency_key?: string
           occurred_at?: string
-          payload?: Json
+          payload?: NonNullable<Json>
           session_id?: string
           type?: Database["public"]["Enums"]["puzzle_event_type"]
           user_id?: string
@@ -1756,6 +1794,7 @@ export type Database = {
           status: Database["public"]["Enums"]["generation_status"]
           template_id: string | null
         }
+        ComputedFields: never
         Insert: {
           attempt_count?: number
           completed_at?: string | null
@@ -1833,51 +1872,52 @@ export type Database = {
           created_at: string
           difficulty: Database["public"]["Enums"]["difficulty_level"]
           engine_version: string
-          generation_metadata: Json
+          generation_metadata: NonNullable<Json>
           grid_rows: string[]
           grid_size: number
           id: string
           language_code: string
           normalized_grid_rows: string[]
-          placements: Json
+          placements: NonNullable<Json>
           seed: number
           template_id: string
           template_version: number
-          unplaced_words: Json
+          unplaced_words: NonNullable<Json>
         }
+        ComputedFields: never
         Insert: {
           content_hash: string
           created_at?: string
           difficulty: Database["public"]["Enums"]["difficulty_level"]
           engine_version: string
-          generation_metadata?: Json
+          generation_metadata?: NonNullable<Json>
           grid_rows: string[]
           grid_size: number
           id?: string
           language_code: string
           normalized_grid_rows: string[]
-          placements?: Json
+          placements?: NonNullable<Json>
           seed: number
           template_id: string
           template_version: number
-          unplaced_words?: Json
+          unplaced_words?: NonNullable<Json>
         }
         Update: {
           content_hash?: string
           created_at?: string
           difficulty?: Database["public"]["Enums"]["difficulty_level"]
           engine_version?: string
-          generation_metadata?: Json
+          generation_metadata?: NonNullable<Json>
           grid_rows?: string[]
           grid_size?: number
           id?: string
           language_code?: string
           normalized_grid_rows?: string[]
-          placements?: Json
+          placements?: NonNullable<Json>
           seed?: number
           template_id?: string
           template_version?: number
-          unplaced_words?: Json
+          unplaced_words?: NonNullable<Json>
         }
         Relationships: [
           {
@@ -1909,6 +1949,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           attempts_count?: number
           best_time_ms?: number | null
@@ -1961,6 +2002,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           completed_at?: string | null
           completion_percent?: number
@@ -2024,6 +2066,7 @@ export type Database = {
           total_sessions: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           abandoned_sessions?: number
           avg_completion_ms?: number | null
@@ -2086,6 +2129,7 @@ export type Database = {
           updated_by: string | null
           version: number
         }
+        ComputedFields: never
         Insert: {
           allow_diagonal?: boolean
           allow_reversed?: boolean
@@ -2177,6 +2221,7 @@ export type Database = {
           verse_end: number | null
           verse_start: number
         }
+        ComputedFields: never
         Insert: {
           book_code: string
           chapter: number
@@ -2239,6 +2284,7 @@ export type Database = {
           translation_name: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           allows_text_storage?: boolean
           api_provider?: string | null
@@ -2292,6 +2338,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           cancel_at_period_end?: boolean
           created_at?: string
@@ -2334,6 +2381,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           collection_id: string
           completed_at?: string | null
@@ -2368,7 +2416,7 @@ export type Database = {
       }
       user_milestones: {
         Row: {
-          context: Json
+          context: NonNullable<Json>
           created_at: string
           earned_at: string
           milestone_id: string
@@ -2380,8 +2428,9 @@ export type Database = {
             | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
-          context?: Json
+          context?: NonNullable<Json>
           created_at?: string
           earned_at?: string
           milestone_id: string
@@ -2394,7 +2443,7 @@ export type Database = {
           user_id: string
         }
         Update: {
-          context?: Json
+          context?: NonNullable<Json>
           created_at?: string
           earned_at?: string
           milestone_id?: string
@@ -2429,6 +2478,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           acknowledged?: boolean
           body?: string | null
@@ -2491,6 +2541,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email_reminders?: boolean
@@ -2532,6 +2583,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           body: string
           created_at?: string
@@ -2588,6 +2640,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           granted_by?: string | null
@@ -2614,6 +2667,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           best_time_ms: number
           completions?: number
@@ -2644,7 +2698,12 @@ export type Database = {
       can_publish_content: { Args: { uid: string }; Returns: boolean }
       can_review_content: { Args: { uid: string }; Returns: boolean }
       collection_is_public: {
-        Args: { c: Database["public"]["Tables"]["collections"]["Row"] }
+        Args: {
+          c: Omit<
+            Database["public"]["Tables"]["collections"]["Row"],
+            Database["public"]["Tables"]["collections"]["ComputedFields"]
+          >
+        }
         Returns: boolean
       }
       consistency_summary: {
@@ -2681,7 +2740,7 @@ export type Database = {
       }
       is_content_staff: { Args: { uid: string }; Returns: boolean }
       is_premium: { Args: { _user_id: string }; Returns: boolean }
-      is_service_context: { Args: never; Returns: boolean }
+      is_service_context: { Args: Record<PropertyKey, never>; Returns: boolean }
       is_valid_status_transition: {
         Args: {
           from_status: Database["public"]["Enums"]["content_status"]
@@ -2690,7 +2749,12 @@ export type Database = {
         Returns: boolean
       }
       journey_is_public: {
-        Args: { j: Database["public"]["Tables"]["journeys"]["Row"] }
+        Args: {
+          j: Omit<
+            Database["public"]["Tables"]["journeys"]["Row"],
+            Database["public"]["Tables"]["journeys"]["ComputedFields"]
+          >
+        }
         Returns: boolean
       }
       recalculate_collection_progress: {
