@@ -3,7 +3,8 @@ import { AppShell } from "@/components/site/AppShell";
 import { PullToRefresh } from "@/components/site/PullToRefresh";
 import { HeroPreview } from "@/components/site/HeroPreview";
 import { Button } from "@/components/ui/button";
-import { MILESTONES, TODAY } from "@/lib/mock-data";
+import { MILESTONES } from "@/lib/mock-data";
+import { useTodayContent } from "@/lib/content/today";
 import { CatalogGrid } from "@/components/site/CatalogGrid";
 import { useI18n } from "@/lib/i18n";
 import { useCurrentUser } from "@/lib/auth/useCurrentUser";
@@ -37,6 +38,8 @@ function MyJourney() {
   // Real rhythm data — zeros when signed out, never sample numbers.
   const { summary, signedIn } = useConsistency();
   const week = useConsistencyWindow(7);
+  // The same published journey the Today screen opens, in the reader's language.
+  const TODAY = useTodayContent();
   return (
     <AppShell>
       <PullToRefresh onRefresh={() => window.location.reload()}>

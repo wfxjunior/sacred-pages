@@ -1,3 +1,4 @@
+import { useTx } from "@/lib/phrases";
 /**
  * The closing note.
  *
@@ -7,6 +8,7 @@
  * visitor — so nothing here is interactive.
  */
 export function LivingJournalClosing() {
+  const tx = useTx();
   return (
     <div className="mt-16 flex flex-col items-center text-center sm:mt-20">
       {/* Hairline rule, echoing the journal's ruled margin. */}
@@ -20,9 +22,9 @@ export function LivingJournalClosing() {
       />
 
       <p className="mt-8 font-serif text-[22px] leading-[1.35] text-foreground sm:text-[26px]">
-        Thousands of quiet moments.
+        {tx("Thousands of quiet moments.")}
         <br />
-        One shared journey.
+        {tx("One shared journey.")}
       </p>
 
       <p
@@ -34,7 +36,7 @@ export function LivingJournalClosing() {
           className="h-1.5 w-1.5 rounded-full"
           style={{ background: "color-mix(in oklab, var(--gold) 70%, transparent)" }}
         />
-        The Living Journal is coming soon to Lumena
+        {tx("The Living Journal is coming soon to Lumena")}
       </p>
     </div>
   );

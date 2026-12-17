@@ -133,7 +133,7 @@ function CollectionDetail() {
           className="relative overflow-hidden border-b border-border"
           style={{
             background:
-              "linear-gradient(160deg, color-mix(in oklab, var(--parchment) 70%, #FCFBF8) 0%, #FCFBF8 100%)",
+              "linear-gradient(160deg, color-mix(in oklab, var(--parchment) 70%, var(--background)) 0%, var(--background) 100%)",
           }}
         >
           <div className="mx-auto grid max-w-7xl gap-10 px-6 py-16 md:grid-cols-[1.05fr_0.95fr] md:py-24">

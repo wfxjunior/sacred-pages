@@ -1,3 +1,4 @@
+import { useTx } from "@/lib/phrases";
 import { useInView } from "@/hooks/useInView";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { useTabActive } from "@/hooks/useTabActive";
@@ -19,6 +20,7 @@ import { useLivingJournalSequence } from "./useLivingJournalSequence";
  * foreground, so nothing burns battery behind the fold or in a background tab.
  */
 export function LivingJournalSection() {
+  const tx = useTx();
   const reducedMotion = useReducedMotion();
   const tabActive = useTabActive();
   // rootMargin lets the sequence start just before the section scrolls in, so
@@ -49,14 +51,13 @@ export function LivingJournalSection() {
             className="mb-3 text-[11px] font-semibold uppercase tracking-[0.22em]"
             style={{ color: "var(--walnut)" }}
           >
-            A Living Community
+            {tx("A Living Community")}
           </p>
           <h2 className="font-serif text-3xl leading-[1.1] tracking-tight text-foreground md:text-[44px]">
-            The Living Journal
+            {tx("The Living Journal")}
           </h2>
           <p className="mt-4 text-base leading-relaxed text-muted-foreground md:text-lg">
-            Every day, people around the world spend a few quiet moments in God&rsquo;s Word. Here
-            are some of the moments that make that journey meaningful.
+            {tx("Every day, people around the world spend a few quiet moments in God’s Word. Here are some of the moments that make that journey meaningful.")}
           </p>
         </div>
 

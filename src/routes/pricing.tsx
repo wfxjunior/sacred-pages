@@ -1,3 +1,4 @@
+import { useTx } from "@/lib/phrases";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { useCurrentUser } from "@/lib/auth/useCurrentUser";
@@ -89,6 +90,7 @@ const FAQS = [
 ];
 
 function Pricing() {
+  const tx = useTx();
   const { t } = useI18n();
   const user = useCurrentUser();
   const navigate = useNavigate();
@@ -146,14 +148,13 @@ function Pricing() {
             style={{ color: "var(--brand)" }}
           >
             <span className="h-1.5 w-1.5 rounded-full" style={{ background: "var(--brand)" }} />
-            Membership
+            {tx("Membership")}
           </span>
           <h1 className="mt-6 font-serif text-[40px] leading-[1.05] tracking-tight sm:text-[52px] md:text-[64px]">
-            Choose the journey that fits your season.
+            {tx("Choose the journey that fits your season.")}
           </h1>
           <p className="mx-auto mt-6 max-w-2xl text-[15px] leading-relaxed text-muted-foreground md:text-lg">
-            Start free and upgrade whenever you're ready for deeper study, personalization and
-            shared journeys.
+            {tx("Start free and upgrade whenever you're ready for deeper study, personalization and shared journeys.")}
           </p>
 
           {/* Cycle toggle */}
@@ -169,7 +170,7 @@ function Pricing() {
                   }`}
                   style={active ? { background: "var(--brand)" } : undefined}
                 >
-                  {c === "monthly" ? "Monthly" : "Yearly"}
+                  {tx(c === "monthly" ? "Monthly" : "Yearly")}
                   {c === "yearly" && (
                     <span
                       className="ml-1.5 rounded-full px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-widest"
@@ -182,7 +183,7 @@ function Pricing() {
                             }
                       }
                     >
-                      Save {yearlyPercent}%
+                      {tx("Save")} {yearlyPercent}%
                     </span>
                   )}
                 </button>
@@ -203,23 +204,23 @@ function Pricing() {
                   className="text-[11px] font-semibold uppercase tracking-[0.22em]"
                   style={{ color: "var(--sage)" }}
                 >
-                  Free
+                  {tx("Free")}
                 </p>
               </div>
-              <p className="mt-5 font-serif text-2xl">Begin your rhythm.</p>
+              <p className="mt-5 font-serif text-2xl">{tx("Begin your rhythm.")}</p>
               <p className="mt-3 font-serif text-5xl leading-none">
                 $0
                 <span className="ml-2 text-sm text-muted-foreground">forever</span>
               </p>
               <p className="mt-3 text-[13px] text-muted-foreground">
-                Everything you need to start a daily habit.
+                {tx("Everything you need to start a daily habit.")}
               </p>
               <Button
                 asChild
                 className="mt-8 h-11 w-full px-6 text-[15px]"
                 variant="editorialOutline"
               >
-                <Link to="/signup">Start Free</Link>
+                <Link to="/signup">{tx("Start Free")}</Link>
               </Button>
               <ul className="mt-8 space-y-3 text-[14px]">
                 {planHighlights("free").map((f) => (
@@ -244,17 +245,17 @@ function Pricing() {
                 className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.22em] text-white"
                 style={{ background: "var(--brand)" }}
               >
-                Recommended
+                {tx("Recommended")}
               </span>
               <div className="flex items-center gap-2">
                 <p
                   className="text-[11px] font-semibold uppercase tracking-[0.22em]"
                   style={{ color: "var(--brand)" }}
                 >
-                  Premium
+                  {tx("Premium")}
                 </p>
               </div>
-              <p className="mt-5 font-serif text-2xl">Go deeper, together.</p>
+              <p className="mt-5 font-serif text-2xl">{tx("Go deeper, together.")}</p>
               <p className="mt-3 font-serif text-5xl leading-none">
                 {cycle === "yearly" && (
                   <span className="mr-3 align-middle font-serif text-2xl text-muted-foreground line-through">
@@ -262,9 +263,9 @@ function Pricing() {
                   </span>
                 )}
                 {premiumPrice}
-                <span className="ml-2 text-sm text-muted-foreground">{premiumSuffix}</span>
+                <span className="ml-2 text-sm text-muted-foreground">{tx(premiumSuffix)}</span>
               </p>
-              <p className="mt-3 text-[13px] text-muted-foreground">{premiumHint}</p>
+              <p className="mt-3 text-[13px] text-muted-foreground">{tx(premiumHint)}</p>
               {cycle === "yearly" && (
                 <div
                   className="mt-4 flex items-center gap-3 rounded-2xl border px-4 py-3"
@@ -280,8 +281,8 @@ function Pricing() {
                     −{yearlyPercent}%
                   </span>
                   <p className="text-[13px] leading-snug">
-                    <span className="font-medium">You save ${yearlySavings} a year</span>
-                    <span className="text-muted-foreground"> — two months free, billed once.</span>
+                    <span className="font-medium">{tx("You save")} ${yearlySavings} {tx("a year")}</span>
+                    <span className="text-muted-foreground"> {" "}{tx("— two months free, billed once.")}</span>
                   </p>
                 </div>
               )}
@@ -295,7 +296,7 @@ function Pricing() {
                   <Loader2 className="mr-2 h-4 w-4 animate-spin" />
                 ) : (
                   <>
-                    Start Premium <ArrowRight className="ml-1 h-4 w-4" />
+                    {tx("Start Premium")} <ArrowRight className="ml-1 h-4 w-4" />
                   </>
                 )}
               </Button>
@@ -327,10 +328,10 @@ function Pricing() {
             className="mb-3 text-[11px] font-semibold uppercase tracking-[0.22em]"
             style={{ color: "var(--brand)" }}
           >
-            Compare plans
+            {tx("Compare plans")}
           </p>
           <h2 className="mx-auto max-w-2xl font-serif text-3xl leading-tight md:text-[44px]">
-            A clear look at what's included.
+            {tx("A clear look at what's included.")}
           </h2>
           <ComparePlansSheet
             variant="detailed"
@@ -340,7 +341,7 @@ function Pricing() {
                 variant="editorialOutline"
                 className="mt-8 h-12 px-8 text-[15px]"
               >
-                Compare all features
+                {tx("Compare all features")}
                 <ArrowRight className="ml-1.5 h-4 w-4" />
               </Button>
             }
@@ -356,22 +357,18 @@ function Pricing() {
               className="mb-3 text-[11px] font-semibold uppercase tracking-[0.22em]"
               style={{ color: "var(--brand)" }}
             >
-              Why Premium
+              {tx("Why Premium")}
             </p>
             <h2 className="font-serif text-3xl leading-tight md:text-[44px]">
-              God's Word should never be locked. Premium exists so this can last.
+              {tx("God's Word should never be locked. Premium exists so this can last.")}
             </h2>
           </div>
           <div className="mt-10 grid gap-8 md:grid-cols-2">
             <p className="text-[16px] leading-relaxed text-muted-foreground">
-              The Free plan is intentionally generous — every day, anyone can read Scripture,
-              discover words, reflect and pray without paying a cent. That is a promise we take
-              seriously.
+              {tx("The Free plan is intentionally generous — every day, anyone can read Scripture, discover words, reflect and pray without paying a cent. That is a promise we take seriously.")}
             </p>
             <p className="text-[16px] leading-relaxed text-muted-foreground">
-              Premium supports the small team building this platform and unlocks deeper experiences:
-              unlimited collections, personalization, and shared journeys with the people you love.
-              Your subscription is what allows the Free plan to stay free.
+              {tx("Premium supports the small team building this platform and unlocks deeper experiences: unlimited collections, personalization, and shared journeys with the people you love. Your subscription is what allows the Free plan to stay free.")}
             </p>
           </div>
           <div className="mt-10 grid gap-4 sm:grid-cols-3">
@@ -381,8 +378,8 @@ function Pricing() {
               { t: "Always private", d: "No ads, no selling data. Ever." },
             ].map((x) => (
               <div key={x.t} className="rounded-2xl border border-border/60 bg-card p-6">
-                <p className="font-serif text-lg">{x.t}</p>
-                <p className="mt-2 text-[14px] text-muted-foreground">{x.d}</p>
+                <p className="font-serif text-lg">{tx(x.t)}</p>
+                <p className="mt-2 text-[14px] text-muted-foreground">{tx(x.d)}</p>
               </div>
             ))}
           </div>
@@ -400,15 +397,14 @@ function Pricing() {
                   className="text-[11px] font-semibold uppercase tracking-[0.22em]"
                   style={{ color: "var(--brand)" }}
                 >
-                  Journey Together
+                  {tx("Journey Together")}
                 </p>
               </div>
               <h2 className="mt-4 font-serif text-3xl leading-tight md:text-[44px]">
-                Some seasons ask to be walked with someone.
+                {tx("Some seasons ask to be walked with someone.")}
               </h2>
               <p className="mt-5 max-w-lg text-[16px] leading-relaxed text-muted-foreground">
-                Premium members can invite a spouse, a friend, a family member, a mentor or a small
-                group to walk through the same journey — together, at your own pace.
+                {tx("Premium members can invite a spouse, a friend, a family member, a mentor or a small group to walk through the same journey — together, at your own pace.")}
               </p>
               <ul className="mt-8 grid gap-3 sm:grid-cols-2">
                 {[
@@ -425,7 +421,7 @@ function Pricing() {
                 ].map((f) => (
                   <li key={f} className="flex items-start gap-2.5 text-[14px] text-foreground/85">
                     <Check className="mt-0.5 h-4 w-4 shrink-0" style={{ color: "var(--brand)" }} />
-                    {f}
+                    {tx(f)}
                   </li>
                 ))}
               </ul>
@@ -439,7 +435,7 @@ function Pricing() {
             >
               <div className="flex items-center justify-between">
                 <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-muted-foreground">
-                  Gratitude That Transforms · Day 3
+                  {tx("Gratitude That Transforms · Day 3")}
                 </p>
                 <span
                   className="rounded-full px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.18em]"
@@ -448,7 +444,7 @@ function Pricing() {
                     color: "var(--brand)",
                   }}
                 >
-                  Shared
+                  {tx("Shared")}
                 </span>
               </div>
               <div className="mt-6 space-y-4">
@@ -475,10 +471,10 @@ function Pricing() {
                     </span>
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center justify-between text-[14px]">
-                        <span className="truncate">{m.n}</span>
+                        <span className="truncate">{tx(m.n)}</span>
                         <span className="tabular-nums text-muted-foreground">{m.pct}%</span>
                       </div>
-                      <p className="mt-0.5 text-[11px] text-muted-foreground">{m.note}</p>
+                      <p className="mt-0.5 text-[11px] text-muted-foreground">{tx(m.note)}</p>
                       <div className="mt-2 h-1 overflow-hidden rounded-full bg-[color:var(--surface-2)]">
                         <div
                           className="h-full rounded-full transition-all"
@@ -502,20 +498,20 @@ function Pricing() {
               className="mb-3 text-[11px] font-semibold uppercase tracking-[0.22em]"
               style={{ color: "var(--brand)" }}
             >
-              Frequently asked
+              {tx("Frequently asked")}
             </p>
             <h2 className="font-serif text-3xl leading-tight md:text-[44px]">
-              Anything you're wondering about.
+              {tx("Anything you're wondering about.")}
             </h2>
           </div>
           <Accordion type="single" collapsible className="w-full">
             {FAQS.map((f, i) => (
               <AccordionItem key={i} value={`q${i}`} className="border-b border-border/60">
                 <AccordionTrigger className="text-left text-[15px] font-medium">
-                  {f.q}
+                  {tx(f.q)}
                 </AccordionTrigger>
                 <AccordionContent className="text-[15px] leading-relaxed text-muted-foreground">
-                  {f.a}
+                  {tx(f.a)}
                 </AccordionContent>
               </AccordionItem>
             ))}
@@ -527,10 +523,10 @@ function Pricing() {
       <section className="border-t border-border/60">
         <div className="mx-auto max-w-3xl px-5 py-24 text-center sm:px-6 md:py-32">
           <h2 className="font-serif text-3xl leading-tight md:text-5xl">
-            Begin your journey today.
+            {tx("Begin your journey today.")}
           </h2>
           <p className="mx-auto mt-4 max-w-xl text-base text-muted-foreground md:text-lg">
-            Spend a few meaningful minutes each day growing in God's Word.
+            {tx("Spend a few meaningful minutes each day growing in God's Word.")}
           </p>
           <div className="mt-8 grid grid-cols-1 gap-3 sm:flex sm:flex-wrap sm:items-center sm:justify-center">
             <Button
@@ -539,7 +535,7 @@ function Pricing() {
               variant="editorial"
               className="h-12 w-full px-6 text-[15px] sm:w-auto sm:min-w-[180px]"
             >
-              <Link to="/signup">Start Free</Link>
+              <Link to="/signup">{tx("Start Free")}</Link>
             </Button>
             <Button
               asChild
@@ -547,7 +543,7 @@ function Pricing() {
               variant="editorialOutline"
               className="h-12 w-full px-6 text-[15px] sm:w-auto sm:min-w-[180px]"
             >
-              <Link to="/today">View Today's Journey</Link>
+              <Link to="/today">{tx("View Today's Journey")}</Link>
             </Button>
           </div>
         </div>

@@ -86,20 +86,20 @@ function Landing() {
             <div className="w-full text-center lg:col-span-5 xl:col-span-4 lg:text-left">
               <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-2 lg:justify-start">
                 <span aria-hidden className="h-px w-8 bg-[#C89F4F]" />
-                <span className="text-[10px] font-semibold uppercase tracking-[0.3em] text-[#78866B]">
+                <span className="text-[10px] font-semibold uppercase tracking-[0.3em] text-[#78866B] dark:text-[#A9B59C]">
                   {t("hero.socialProof")}
                 </span>
                 <span className="inline-flex items-center gap-1.5">
                   <span aria-hidden className="text-[12px] leading-none text-[#C89F4F]">
                     ★★★★★
                   </span>
-                  <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#2D2926]/55">
+                  <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#2D2926]/55 dark:text-muted-foreground">
                     {t("hero.rating")}
                   </span>
                 </span>
               </div>
 
-              <h1 className="mt-5 font-serif text-[clamp(2.35rem,9.4vw,3.2rem)] font-medium leading-[1.04] tracking-tight text-[#1F1D1B] sm:mt-6 sm:text-[clamp(2.75rem,6.4vw,3.85rem)] lg:text-[clamp(3rem,3.9vw,4rem)] lg:leading-[1.03]">
+              <h1 className="mt-5 font-serif text-[clamp(2.35rem,9.4vw,3.2rem)] font-medium leading-[1.04] tracking-tight text-[#1F1D1B] dark:text-foreground sm:mt-6 sm:text-[clamp(2.75rem,6.4vw,3.85rem)] lg:text-[clamp(3rem,3.9vw,4rem)] lg:leading-[1.03]">
                 {/* The hero headline names the experience, not the brand —
                     the Lumena mark in the header supplies the brand. */}
                 {t("brand.experience")}
@@ -107,11 +107,11 @@ function Landing() {
 
               {/* Functional sub-label: the headline is evocative, this line
                   says plainly what the product is for search-minded readers. */}
-              <p className="mt-3.5 text-[12px] font-semibold uppercase tracking-[0.2em] text-[#5C6B50] sm:text-[12.5px]">
+              <p className="mt-3.5 text-[12px] font-semibold uppercase tracking-[0.2em] text-[#5C6B50] dark:text-[#A9B59C] sm:text-[12.5px]">
                 {t("hero.kicker")}
               </p>
 
-              <p className="mx-auto mt-4 max-w-lg text-[16px] leading-[1.6] text-[#2D2926]/80 sm:mt-5 sm:text-[17px] lg:mx-0 lg:text-[18px]">
+              <p className="mx-auto mt-4 max-w-lg text-[16px] leading-[1.6] text-[#2D2926]/80 dark:text-foreground/80 sm:mt-5 sm:text-[17px] lg:mx-0 lg:text-[18px]">
                 {t("hero.promise")}
               </p>
 
@@ -139,12 +139,12 @@ function Landing() {
               </div>
 
               <div className="mt-7 flex flex-col gap-2">
-                <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#B88A3B]">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#B88A3B] dark:text-[#D4B26A]">
                   {t("hero.freeNote")}
                 </p>
                 {/* Language and install signals on a single line: a Spanish or
                     Portuguese reader must see support before scrolling. */}
-                <div className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-[11px] text-[#2D2926]/55 lg:justify-start">
+                <div className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-[11px] text-[#2D2926]/55 dark:text-muted-foreground lg:justify-start">
                   <span className="inline-flex items-center gap-1.5">
                     <Globe className="h-3.5 w-3.5" strokeWidth={1.7} aria-hidden />
                     {t("hero.langNote")}
@@ -170,12 +170,12 @@ function Landing() {
         {/* Soft transition divider */}
         <div
           aria-hidden
-          className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-[#E4E0D6] to-transparent"
+          className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-[#E4E0D6] to-transparent dark:via-border"
         />
 
         <a
           href="#features"
-          className="absolute bottom-4 left-1/2 z-10 hidden -translate-x-1/2 flex-col items-center gap-0.5 text-[10px] uppercase tracking-[0.22em] text-[#6B665C]/85 transition hover:text-[#2B2B2B] sm:bottom-5 sm:flex sm:text-[10.5px]"
+          className="absolute bottom-4 left-1/2 z-10 hidden -translate-x-1/2 flex-col items-center gap-0.5 text-[10px] uppercase tracking-[0.22em] text-[#6B665C]/85 transition hover:text-[#2B2B2B] dark:text-muted-foreground dark:hover:text-foreground sm:bottom-5 sm:flex sm:text-[10.5px]"
           aria-label={t("hero.scrollAria")}
         >
           {t("hero.scrollHint")}
@@ -185,7 +185,7 @@ function Landing() {
 
       {/* Collections */}
       <LandingSection
-        eyebrow="Collections"
+        eyebrow={t("nav.collections")}
         title={t("collections.title")}
         sub={t("collections.sub")}
       >

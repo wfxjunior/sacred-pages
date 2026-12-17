@@ -1,3 +1,4 @@
+import { useTx } from "@/lib/phrases";
 import { useEffect, useState } from "react";
 import { WorldMap } from "./WorldMap";
 import type { LivingJournalMoment } from "./livingJournal.types";
@@ -29,6 +30,7 @@ export function GlobalMomentList({
   active: boolean;
   reducedMotion: boolean;
 }) {
+  const tx = useTx();
   const [offset, setOffset] = useState(0);
 
   useEffect(() => {
@@ -54,7 +56,7 @@ export function GlobalMomentList({
           className="text-[10px] font-semibold uppercase tracking-[0.22em]"
           style={{ color: "var(--walnut)" }}
         >
-          Around the world
+          {tx("Around the world")}
         </h3>
         <span
           className="flex items-center gap-1.5 text-[10px]"
@@ -75,7 +77,7 @@ export function GlobalMomentList({
               style={{ background: "var(--sage)" }}
             />
           </span>
-          Now
+          {tx("Now")}
         </span>
       </div>
 

@@ -60,7 +60,7 @@ function Forgot() {
             placeholder="you@example.com"
             autoComplete="email"
             required
-            className="h-11 rounded-xl bg-white"
+            className="h-11 rounded-xl bg-card"
           />
         </label>
         <Button type="submit" disabled={loading} className="h-11 w-full rounded-full">

@@ -102,7 +102,7 @@ function ResetPassword() {
               autoComplete="new-password"
               required
               minLength={6}
-              className="h-11 rounded-xl bg-white"
+              className="h-11 rounded-xl bg-card"
             />
           </label>
           <label className="grid gap-1.5">
@@ -117,7 +117,7 @@ function ResetPassword() {
               autoComplete="new-password"
               required
               minLength={6}
-              className="h-11 rounded-xl bg-white"
+              className="h-11 rounded-xl bg-card"
             />
           </label>
           <Button type="submit" disabled={loading || !ready} className="h-11 w-full rounded-full">

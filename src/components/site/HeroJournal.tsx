@@ -1,3 +1,4 @@
+import { useTx } from "@/lib/phrases";
 import { memo, useEffect, useMemo, useState } from "react";
 import { buildGrid, type Placement } from "@/lib/word-search";
 import { useI18n } from "@/lib/i18n";
@@ -145,6 +146,7 @@ function ToolButton({
 }
 
 function WordSearchPage() {
+  const tx = useTx();
   const size = 12;
   const { t } = useI18n();
   const { grid, placements } = useMemo(() => buildGrid(WORDS, size), []);
@@ -336,9 +338,9 @@ function WordSearchPage() {
           })}
         </div>
         <div className="mt-2.5 flex flex-wrap gap-1.5">
-          <ToolButton icon={Shuffle} label="Shuffle" />
-          <ToolButton icon={Lightbulb} label="Hint" />
-          <ToolButton icon={RotateCcw} label="Reset" />
+          <ToolButton icon={Shuffle} label={tx("Shuffle")} />
+          <ToolButton icon={Lightbulb} label={tx("Hint")} />
+          <ToolButton icon={RotateCcw} label={tx("Reset")} />
         </div>
       </div>
     </div>
@@ -346,6 +348,7 @@ function WordSearchPage() {
 }
 
 function DevotionalPage() {
+  const tx = useTx();
   const { t } = useI18n();
 
   return (
@@ -386,13 +389,13 @@ function DevotionalPage() {
 
       <div className="mt-4 flex flex-none items-center justify-between border-b border-[#1F1D1B]/10 text-[9px] font-semibold uppercase tracking-[0.16em] sm:text-[10px]">
         <span className="-mb-px border-b pb-2.5" style={{ borderColor: INK, color: INK }}>
-          Scripture
+          {tx("Scripture")}
         </span>
         <span className="pb-2.5" style={{ color: MUTED }}>
-          Devotional
+          {tx("Devotional")}
         </span>
         <span className="pb-2.5" style={{ color: MUTED }}>
-          Reflection
+          {tx("Reflection")}
         </span>
       </div>
 

@@ -19,9 +19,9 @@ const buttonVariants = cva(
         /* Editorial CTA treatment — matches the hero buttons on the landing
            page: serif type, hairline radius, ink-on-ivory contrast. */
         editorial:
-          "rounded-sm border border-[#2B2B2B] bg-[#2B2B2B] font-serif font-medium tracking-tight text-[#F6F2E8] shadow-[0_10px_28px_-14px_rgba(43,43,43,0.35)] transition-all duration-300 ease-out hover:-translate-y-0.5 hover:bg-[#3D3D3D] hover:shadow-[0_14px_34px_-12px_rgba(43,43,43,0.45)] active:scale-[0.98]",
+          "rounded-sm border border-[#2B2B2B] bg-[#2B2B2B] font-serif font-medium tracking-tight text-[#F6F2E8] shadow-[0_10px_28px_-14px_rgba(43,43,43,0.35)] transition-all duration-300 ease-out hover:-translate-y-0.5 hover:bg-[#3D3D3D] hover:shadow-[0_14px_34px_-12px_rgba(43,43,43,0.45)] active:scale-[0.98] dark:border-[#F5F2EB] dark:bg-[#F5F2EB] dark:text-[#171817] dark:hover:bg-white",
         editorialOutline:
-          "rounded-sm border border-[#2B2B2B]/20 bg-transparent font-serif font-medium tracking-tight text-[#2B2B2B] transition-all duration-300 ease-out hover:-translate-y-0.5 hover:bg-[#2B2B2B]/5 hover:text-[#1F1D1B] hover:border-[#2B2B2B]/35 hover:shadow-[0_10px_28px_-14px_rgba(43,43,43,0.18)] active:scale-[0.98]",
+          "rounded-sm border border-[#2B2B2B]/20 bg-transparent font-serif font-medium tracking-tight text-[#2B2B2B] transition-all duration-300 ease-out hover:-translate-y-0.5 hover:bg-[#2B2B2B]/5 hover:text-[#1F1D1B] hover:border-[#2B2B2B]/35 hover:shadow-[0_10px_28px_-14px_rgba(43,43,43,0.18)] active:scale-[0.98] dark:border-[#F5F2EB]/30 dark:text-[#F5F2EB] dark:hover:border-[#F5F2EB]/55 dark:hover:bg-[#F5F2EB]/10 dark:hover:text-white",
       },
       size: {
         default: "h-9 px-4 py-2",

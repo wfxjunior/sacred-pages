@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as CookiesRouteImport } from './routes/cookies'
+import { Route as DevotionalRouteImport } from './routes/devotional'
 import { Route as DonateRouteImport } from './routes/donate'
 import { Route as FavoritesRouteImport } from './routes/favorites'
 import { Route as FeaturesRouteImport } from './routes/features'
@@ -76,6 +77,11 @@ const AboutRoute = AboutRouteImport.update({
 const CookiesRoute = CookiesRouteImport.update({
   id: '/cookies',
   path: '/cookies',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DevotionalRoute = DevotionalRouteImport.update({
+  id: '/devotional',
+  path: '/devotional',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DonateRoute = DonateRouteImport.update({
@@ -335,6 +341,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/cookies': typeof CookiesRoute
+  '/devotional': typeof DevotionalRoute
   '/donate': typeof DonateRoute
   '/favorites': typeof FavoritesRoute
   '/features': typeof FeaturesRoute
@@ -390,6 +397,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/cookies': typeof CookiesRoute
+  '/devotional': typeof DevotionalRoute
   '/donate': typeof DonateRoute
   '/favorites': typeof FavoritesRoute
   '/features': typeof FeaturesRoute
@@ -446,6 +454,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/cookies': typeof CookiesRoute
+  '/devotional': typeof DevotionalRoute
   '/donate': typeof DonateRoute
   '/favorites': typeof FavoritesRoute
   '/features': typeof FeaturesRoute
@@ -503,6 +512,7 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/cookies'
+    | '/devotional'
     | '/donate'
     | '/favorites'
     | '/features'
@@ -558,6 +568,7 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/cookies'
+    | '/devotional'
     | '/donate'
     | '/favorites'
     | '/features'
@@ -613,6 +624,7 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/cookies'
+    | '/devotional'
     | '/donate'
     | '/favorites'
     | '/features'
@@ -669,6 +681,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
   CookiesRoute: typeof CookiesRoute
+  DevotionalRoute: typeof DevotionalRoute
   DonateRoute: typeof DonateRoute
   FavoritesRoute: typeof FavoritesRoute
   FeaturesRoute: typeof FeaturesRoute
@@ -741,6 +754,13 @@ declare module '@tanstack/react-router' {
       path: '/cookies'
       fullPath: '/cookies'
       preLoaderRoute: typeof CookiesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/devotional': {
+      id: '/devotional'
+      path: '/devotional'
+      fullPath: '/devotional'
+      preLoaderRoute: typeof DevotionalRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/donate': {
@@ -1112,6 +1132,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
   CookiesRoute: CookiesRoute,
+  DevotionalRoute: DevotionalRoute,
   DonateRoute: DonateRoute,
   FavoritesRoute: FavoritesRoute,
   FeaturesRoute: FeaturesRoute,

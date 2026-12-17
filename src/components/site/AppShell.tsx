@@ -5,6 +5,7 @@ import { useI18n } from "@/lib/i18n";
 import { LanguageSelector } from "./LanguageSelector";
 import {
   BookOpen,
+  BookHeart,
   Compass,
   Heart,
   Home,
@@ -20,6 +21,7 @@ import { NotificationsMenu } from "./NotificationsMenu";
 import { InstallPrompt } from "./InstallPrompt";
 import { haptics } from "@/lib/mobile/haptics";
 import { useHideOnScroll } from "@/lib/mobile/useHideOnScroll";
+import { useCurrentUser } from "@/lib/auth/useCurrentUser";
 
 const COLLAPSE_KEY = "lumena:sidebar:collapsed";
 
@@ -34,6 +36,7 @@ export function AppShell({
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const [collapsed, setCollapsed] = useState(false);
   const headerHidden = useHideOnScroll();
+  const user = useCurrentUser();
 
   useEffect(() => {
     try {
@@ -57,6 +60,7 @@ export function AppShell({
   const items = [
     { to: "/my-journey", label: t("nav.myJourney"), icon: Home },
     { to: "/today", label: t("nav.today"), icon: Sparkles },
+    { to: "/devotional", label: t("nav.devotional"), icon: BookHeart },
     { to: "/play", label: t("nav.play"), icon: Puzzle },
     { to: "/collections", label: t("nav.collections"), icon: BookOpen },
     { to: "/together", label: t("nav.together"), icon: Users },
@@ -65,18 +69,17 @@ export function AppShell({
     { to: "/favorites", label: t("nav.favorites"), icon: Heart },
     { to: "/profile", label: t("nav.profile"), icon: User },
   ];
-  // The bottom bar carries the five destinations a reader actually needs on a
-  // phone. Play earns its slot as the daily-habit driver; Progress lives one
-  // tap away inside My Journey (which already shows the streak), and Together
-  // and Favorites stay in the sidebar and the profile page.
-  const mobileOrder = ["/my-journey", "/today", "/play", "/collections", "/profile"];
+  // The bottom bar carries the five destinations a reader needs on a phone.
+  // The Devotional sits in the middle as the daily reading; Profile moved to
+  // the avatar in the top bar, the way phone apps place the account.
+  const mobileOrder = ["/my-journey", "/today", "/devotional", "/play", "/collections"];
   // Phone labels are shortened so five tabs never wrap or truncate.
   const shortLabels: Record<string, string> = {
     "/my-journey": t("nav.short.myJourney"),
     "/today": t("nav.short.today"),
     "/play": t("nav.short.play"),
     "/collections": t("nav.short.collections"),
-    "/profile": t("nav.short.profile"),
+    "/devotional": t("nav.short.devotional"),
   };
   const mobileItems = mobileOrder
     .map((to) => items.find((i) => i.to === to))
@@ -162,6 +165,20 @@ export function AppShell({
             <div className="flex items-center gap-2">
               <LanguageSelector />
               <NotificationsMenu />
+              <Link
+                to="/profile"
+                aria-label={t("nav.profile")}
+                aria-current={pathname === "/profile" ? "page" : undefined}
+                className="tap-scale grid h-10 w-10 shrink-0 place-items-center overflow-hidden rounded-full bg-primary text-[13px] font-semibold text-primary-foreground"
+              >
+                {user.avatarUrl ? (
+                  <img src={user.avatarUrl} alt="" className="h-full w-full object-cover" />
+                ) : user.userId ? (
+                  user.initial
+                ) : (
+                  <User className="h-5 w-5" strokeWidth={1.6} />
+                )}
+              </Link>
             </div>
           </header>
           <main

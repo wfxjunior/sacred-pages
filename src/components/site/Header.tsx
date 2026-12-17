@@ -124,7 +124,9 @@ export function Header() {
 
   const headerBase = isHero
     ? `fixed top-0 z-50 w-full transition-all duration-300 ${
-        scrolled ? "border-b border-[#E4E0D6] bg-white/80 backdrop-blur-xl" : "bg-[#FCFBF8]/60"
+        scrolled
+          ? "border-b border-[#E4E0D6] bg-white/80 backdrop-blur-xl dark:border-border dark:bg-background/85"
+          : "bg-[#FCFBF8]/60 dark:bg-background/60"
       }`
     : "sticky top-0 z-40 w-full border-b border-border/50 bg-background/75 backdrop-blur-xl";
 
@@ -210,7 +212,7 @@ export function Header() {
               <Button
                 asChild
                 size="sm"
-                className="rounded-full bg-[#2B2B2B] px-4 text-white hover:bg-[#2B2B2B]/90"
+                className="rounded-full bg-[#2B2B2B] px-4 text-white hover:bg-[#2B2B2B]/90 dark:bg-[#F5F2EB] dark:text-[#171817] dark:hover:bg-white"
               >
                 <Link to="/signup">{t("cta.startFree")}</Link>
               </Button>

@@ -1,3 +1,4 @@
+import { useTx } from "@/lib/phrases";
 import { Check } from "lucide-react";
 import type { JournalEntryPhase, LivingJournalEntry } from "./livingJournal.types";
 
@@ -23,6 +24,7 @@ export function JournalEntryCard({
   phase: JournalEntryPhase;
   showCursor: boolean;
 }) {
+  const tx = useTx();
   const isWriting = phase === "writing";
   const isIntro = phase === "intro";
 
@@ -58,7 +60,7 @@ export function JournalEntryCard({
                   style={{ color: "color-mix(in oklab, var(--sage) 85%, transparent)" }}
                   aria-hidden
                 />
-                Entry complete
+                {tx("Entry complete")}
               </>
             ) : (
               <>
@@ -67,7 +69,7 @@ export function JournalEntryCard({
                   className="inline-block h-1.5 w-1.5 rounded-full"
                   style={{ background: "var(--gold)" }}
                 />
-                {entry.firstName} is writing
+                {entry.firstName} {tx("is writing")}
               </>
             )}
           </p>

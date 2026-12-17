@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { authService } from "@/lib/auth/service";
 import { useI18n } from "@/lib/i18n";
 import { takeIntendedPath } from "@/lib/auth/redirect";
+import { authErrorKey } from "@/lib/auth/error-keys";
 
 export function EmailAuthForm({ mode }: { mode: "signin" | "signup" }) {
   const { t } = useI18n();
@@ -41,8 +42,8 @@ export function EmailAuthForm({ mode }: { mode: "signin" | "signup" }) {
     if (!result.ok) {
       const friendly =
         result.error.code === "config/not-configured"
-          ? "Email sign-in is currently disabled for this project. Enable the Email provider in Cloud → Users → Auth settings, or continue with Google."
-          : result.error.message;
+          ? t("auth.emailDisabled")
+          : t(authErrorKey(result.error.code));
       setErrorMsg(friendly);
       toast.error(friendly);
       return;
@@ -88,7 +89,7 @@ export function EmailAuthForm({ mode }: { mode: "signin" | "signup" }) {
             onChange={(e) => setName(e.target.value)}
             placeholder={t("auth.namePlaceholder")}
             autoComplete="name"
-            className="h-11 rounded-xl bg-white"
+            className="h-11 rounded-xl bg-card"
           />
         </label>
       )}
@@ -103,7 +104,7 @@ export function EmailAuthForm({ mode }: { mode: "signin" | "signup" }) {
           placeholder="you@example.com"
           autoComplete="email"
           required
-          className="h-11 rounded-xl bg-white"
+          className="h-11 rounded-xl bg-card"
         />
       </label>
       <label className="grid gap-1.5">
@@ -118,7 +119,7 @@ export function EmailAuthForm({ mode }: { mode: "signin" | "signup" }) {
           autoComplete={mode === "signup" ? "new-password" : "current-password"}
           required
           minLength={6}
-          className="h-11 rounded-xl bg-white"
+          className="h-11 rounded-xl bg-card"
         />
       </label>
       <Button type="submit" disabled={loading} className="h-11 w-full rounded-full">
@@ -135,7 +136,7 @@ export function EmailAuthForm({ mode }: { mode: "signin" | "signup" }) {
             {t("auth.forgotLink")}
           </Link>
         ) : (
-          <span>First journey free</span>
+          <span>{t("auth.firstFree")}</span>
         )}
       </div>
     </form>

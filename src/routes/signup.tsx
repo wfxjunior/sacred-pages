@@ -31,8 +31,8 @@ function SignUp() {
         </>
       }
     >
-      <GoogleAuthButton label="Continue with Google" />
-      <AuthDivider label="or" />
+      <GoogleAuthButton />
+      <AuthDivider label={t("auth.or")} />
       <EmailAuthForm mode="signup" />
     </AuthLayout>
   );

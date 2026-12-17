@@ -3,8 +3,10 @@ import { useNavigate } from "@tanstack/react-router";
 import { toast } from "sonner";
 import { lovable } from "@/integrations/lovable";
 import { takeIntendedPath } from "@/lib/auth/redirect";
+import { useI18n } from "@/lib/i18n";
 
-export function GoogleAuthButton({ label }: { label: string }) {
+export function GoogleAuthButton({ label }: { label?: string }) {
+  const { t } = useI18n();
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
 
@@ -15,54 +17,40 @@ export function GoogleAuthButton({ label }: { label: string }) {
         redirect_uri: window.location.origin,
       });
       if (result.error) {
-        toast.error("Could not sign in with Google. Please try again.");
+        toast.error(t("auth.googleError"));
         setLoading(false);
         return;
       }
       if (result.redirected) return;
       navigate({ to: takeIntendedPath() });
     } catch {
-      toast.error("Could not sign in with Google. Please try again.");
+      toast.error(t("auth.googleError"));
       setLoading(false);
     }
   }
 
+  // Google's branding: white button by day, #131314 by night, the multicolor
+  // "G" untouched. Colours are fixed (not theme tokens) on purpose.
   return (
     <button
       type="button"
       onClick={handleClick}
       disabled={loading}
-      className="group relative flex h-11 w-full items-center justify-center gap-2.5 rounded-full border bg-white px-4 text-[14px] font-medium transition-all hover:-translate-y-0.5 hover:shadow-[0_14px_32px_-20px_rgba(43,43,43,0.3)] disabled:cursor-not-allowed disabled:opacity-60"
-      style={{
-        borderColor: "color-mix(in oklab, var(--ink) 12%, transparent)",
-        color: "var(--ink)",
-      }}
+      className="group relative flex h-11 w-full items-center justify-center gap-2.5 rounded-full border border-[#747775] bg-white px-3 text-[14px] font-medium leading-5 text-[#1F1F1F] transition-all hover:-translate-y-0.5 hover:shadow-[0_14px_32px_-20px_rgba(43,43,43,0.3)] disabled:cursor-not-allowed disabled:opacity-60 dark:border-[#8E918F] dark:bg-[#131314] dark:text-[#E3E3E3]"
     >
       <GoogleIcon />
-      <span>{loading ? "…" : label}</span>
+      <span>{loading ? "…" : (label ?? t("auth.google"))}</span>
     </button>
   );
 }
 
 function GoogleIcon() {
   return (
-    <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true">
-      <path
-        fill="#EA4335"
-        d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"
-      />
-      <path
-        fill="#4285F4"
-        d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"
-      />
-      <path
-        fill="#FBBC05"
-        d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"
-      />
-      <path
-        fill="#34A853"
-        d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"
-      />
+    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+      <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z" />
+      <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z" />
+      <path fill="#FBBC05" d="M5.27 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.98-3.09z" />
+      <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z" />
     </svg>
   );
 }

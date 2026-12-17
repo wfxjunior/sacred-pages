@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { useTx } from "@/lib/phrases";
 import { SiteLayout } from "@/components/site/SiteLayout";
 import { HeroMockup } from "@/components/site/HeroMockup";
 import { Button } from "@/components/ui/button";
@@ -57,6 +58,7 @@ export const Route = createFileRoute("/features")({
 type Badge = "Free" | "Premium" | "Coming Soon";
 
 function PlanBadge({ kind }: { kind: Badge }) {
+  const tx = useTx();
   const map: Record<Badge, { bg: string; fg: string; label: string }> = {
     Free: {
       bg: "color-mix(in oklab, var(--sage) 14%, transparent)",
@@ -84,7 +86,7 @@ function PlanBadge({ kind }: { kind: Badge }) {
         borderColor: `color-mix(in oklab, ${s.fg} 35%, transparent)`,
       }}
     >
-      {s.label}
+      {tx(s.label)}
     </span>
   );
 }
@@ -112,43 +114,42 @@ function PreviewFrame({ children }: { children: React.ReactNode }) {
 }
 
 function ReadingPreview() {
+  const tx = useTx();
   return (
     <PreviewFrame>
       <p
         className="text-[10px] font-semibold uppercase tracking-[0.22em]"
         style={{ color: "var(--walnut)" }}
       >
-        Philippians 4:6–7
+        {tx("Philippians 4:6–7")}
       </p>
       <h4 className="mt-2 font-serif text-2xl leading-snug">
-        Gratitude that transforms
+        {tx("Gratitude that transforms")}
       </h4>
       <p className="mt-4 text-[15px] leading-relaxed text-foreground/85">
-        Do not be anxious about anything, but in every situation, by prayer and
-        petition, with thanksgiving, present your requests to God.
+        {tx("Do not be anxious about anything, but in every situation, by prayer and petition, with thanksgiving, present your requests to God.")}
       </p>
       <p className="mt-3 text-[15px] leading-relaxed text-muted-foreground">
-        And the peace of God, which transcends all understanding, will guard
-        your hearts and your minds in Christ Jesus.
+        {tx("And the peace of God, which transcends all understanding, will guard your hearts and your minds in Christ Jesus.")}
       </p>
       <div className="mt-6 flex items-center justify-between border-t border-border/60 pt-4 text-xs text-muted-foreground">
-        <span>Reading · 2 min</span>
-        <span>Serif · Medium</span>
+        <span>{tx("Reading · 2 min")}</span>
+        <span>{tx("Serif · Medium")}</span>
       </div>
     </PreviewFrame>
   );
 }
 
 function DevotionalPreview() {
+  const tx = useTx();
   return (
     <PreviewFrame>
       <div className="text-[11px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
-        Daily Devotional
+        {tx("Daily Devotional")}
       </div>
-      <h4 className="mt-3 font-serif text-2xl leading-snug">A quiet place to begin.</h4>
+      <h4 className="mt-3 font-serif text-2xl leading-snug">{tx("A quiet place to begin.")}</h4>
       <p className="mt-4 text-[15px] leading-relaxed text-foreground/85">
-        Anxiety loses its grip the moment we bring it into the light. Today,
-        practice returning your worries to God — one thanksgiving at a time.
+        {tx("Anxiety loses its grip the moment we bring it into the light. Today, practice returning your worries to God — one thanksgiving at a time.")}
       </p>
       <div className="mt-6 grid grid-cols-3 gap-2 text-center">
         {["Read", "Reflect", "Pray"].map((s, i) => (
@@ -157,7 +158,7 @@ function DevotionalPreview() {
             className="group cursor-pointer rounded-xl border border-border/60 bg-background/60 py-3 text-[11px] uppercase tracking-wider transition-all duration-300 ease-out hover:-translate-y-0.5 hover:bg-background hover:shadow-md hover:border-border"
             style={{ color: i === 0 ? "var(--brand)" : "var(--muted-foreground)" }}
           >
-            {s}
+            {tx(s)}
           </div>
         ))}
       </div>
@@ -166,20 +167,20 @@ function DevotionalPreview() {
 }
 
 function ReflectionPreview() {
+  const tx = useTx();
   return (
     <PreviewFrame>
       <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-muted-foreground">
-        Reflection
+        {tx("Reflection")}
       </p>
-      <h4 className="mt-2 font-serif text-xl">What am I carrying today?</h4>
+      <h4 className="mt-2 font-serif text-xl">{tx("What am I carrying today?")}</h4>
       <div className="mt-5 rounded-xl border border-border/60 bg-background p-4">
         <p className="text-[14px] leading-relaxed text-foreground/85">
-          I've been holding on to a worry about work. I want to bring it, with
-          thanks, and trust God with the outcome…
+          {tx("I've been holding on to a worry about work. I want to bring it, with thanks, and trust God with the outcome…")}
         </p>
         <div className="mt-4 flex items-center justify-between text-[11px] text-muted-foreground">
-          <span>Saved privately</span>
-          <span>142 words</span>
+          <span>{tx("Saved privately")}</span>
+          <span>{tx("142 words")}</span>
         </div>
       </div>
     </PreviewFrame>
@@ -187,14 +188,14 @@ function ReflectionPreview() {
 }
 
 function PrayerPreview() {
+  const tx = useTx();
   return (
     <PreviewFrame>
       <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-muted-foreground">
-        Prayer
+        {tx("Prayer")}
       </p>
       <blockquote className="mt-3 font-serif text-2xl leading-snug">
-        “Father, thank you for the peace that guards my heart today. Teach me
-        to bring every worry to you with gratitude.”
+        {tx("“Father, thank you for the peace that guards my heart today. Teach me to bring every worry to you with gratitude.”")}
       </blockquote>
       <div className="mt-6 flex flex-wrap gap-2">
         {["Peace", "Gratitude", "Trust"].map((c) => (
@@ -202,7 +203,7 @@ function PrayerPreview() {
             key={c}
             className="rounded-full border border-border/60 px-3 py-1 text-xs text-muted-foreground"
           >
-            {c}
+            {tx(c)}
           </span>
         ))}
       </div>
@@ -211,6 +212,7 @@ function PrayerPreview() {
 }
 
 function CollectionsPreview() {
+  const tx = useTx();
   const items = [
     { t: "The Life of Jesus", n: "12 journeys", c: "var(--brand)" },
     { t: "Psalms of Peace", n: "8 journeys", c: "var(--sage)" },
@@ -229,8 +231,8 @@ function CollectionsPreview() {
               className="mb-3 inline-block h-2 w-8 rounded-full"
               style={{ background: i.c }}
             />
-            <p className="font-serif text-[15px] leading-tight">{i.t}</p>
-            <p className="mt-1 text-[11px] text-muted-foreground">{i.n}</p>
+            <p className="font-serif text-[15px] leading-tight">{tx(i.t)}</p>
+            <p className="mt-1 text-[11px] text-muted-foreground">{tx(i.n)}</p>
           </div>
         ))}
       </div>
@@ -239,10 +241,11 @@ function CollectionsPreview() {
 }
 
 function FavoritesPreview() {
+  const tx = useTx();
   return (
     <PreviewFrame>
       <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-muted-foreground">
-        Your Favorites
+        {tx("Your Favorites")}
       </p>
       <ul className="mt-4 divide-y divide-border/60">
         {[
@@ -258,9 +261,9 @@ function FavoritesPreview() {
                 style={{ color: "var(--brand)" }}
                 fill="currentColor"
               />
-              <span className="text-[14px]">{f}</span>
+              <span className="text-[14px]">{tx(f)}</span>
             </div>
-            <span className="text-[11px] text-muted-foreground">Saved</span>
+            <span className="text-[11px] text-muted-foreground">{tx("Saved")}</span>
           </li>
         ))}
       </ul>
@@ -269,15 +272,16 @@ function FavoritesPreview() {
 }
 
 function ProgressPreview() {
+  const tx = useTx();
   const week = [30, 55, 42, 78, 60, 92, 70];
   return (
     <PreviewFrame>
       <div className="flex items-end justify-between">
         <div>
           <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-muted-foreground">
-            This week
+            {tx("This week")}
           </p>
-          <p className="mt-1 font-serif text-3xl">432 min</p>
+          <p className="mt-1 font-serif text-3xl">{tx("432 min")}</p>
         </div>
         <span
           className="rounded-full px-3 py-1 text-[11px] font-medium"
@@ -286,7 +290,7 @@ function ProgressPreview() {
             color: "var(--brand)",
           }}
         >
-          12 day streak
+          {tx("12 day streak")}
         </span>
       </div>
       <div className="mt-6 flex h-32 items-end gap-2">
@@ -313,6 +317,7 @@ function ProgressPreview() {
 }
 
 function MilestonesPreview() {
+  const tx = useTx();
   const m = [
     { t: "7 Days in a Row", d: "Consistency milestone" },
     { t: "First Collection Complete", d: "Psalms of Peace" },
@@ -332,8 +337,8 @@ function MilestonesPreview() {
               style={{ color: "var(--brand)" }}
             />
             <div>
-              <p className="text-[14px] font-medium">{x.t}</p>
-              <p className="mt-0.5 text-[12px] text-muted-foreground">{x.d}</p>
+              <p className="text-[14px] font-medium">{tx(x.t)}</p>
+              <p className="mt-0.5 text-[12px] text-muted-foreground">{tx(x.d)}</p>
             </div>
           </li>
         ))}
@@ -343,6 +348,7 @@ function MilestonesPreview() {
 }
 
 function DifficultyPreview() {
+  const tx = useTx();
   const levels = [
     { t: "Gentle", d: "6×6 · horizontal & vertical", pct: 25 },
     { t: "Balanced", d: "10×10 · adds diagonals", pct: 50 },
@@ -355,8 +361,8 @@ function DifficultyPreview() {
         {levels.map((l) => (
           <div key={l.t}>
             <div className="flex items-center justify-between text-[13px]">
-              <span className="font-medium">{l.t}</span>
-              <span className="text-muted-foreground">{l.d}</span>
+              <span className="font-medium">{tx(l.t)}</span>
+              <span className="text-muted-foreground">{tx(l.d)}</span>
             </div>
             <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-[color:var(--surface-2)]">
               <div
@@ -376,6 +382,7 @@ function DifficultyPreview() {
 }
 
 function PersonalizationPreview() {
+  const tx = useTx();
   const rows = [
     { l: "Selection color", v: "Gold" },
     { l: "Difficulty", v: "Balanced" },
@@ -386,17 +393,17 @@ function PersonalizationPreview() {
   return (
     <PreviewFrame>
       <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-muted-foreground">
-        Settings
+        {tx("Settings")}
       </p>
       <div className="mt-4 divide-y divide-border/60">
         {rows.map((r) => (
           <div key={r.l} className="flex items-center justify-between py-3">
-            <span className="text-[14px]">{r.l}</span>
+            <span className="text-[14px]">{tx(r.l)}</span>
             <span
               className="rounded-full border border-border/60 bg-background px-3 py-1 text-[12px]"
               style={{ color: "var(--walnut)" }}
             >
-              {r.v}
+              {tx(r.v)}
             </span>
           </div>
         ))}
@@ -406,15 +413,16 @@ function PersonalizationPreview() {
 }
 
 function DarkModePreview() {
+  const tx = useTx();
   return (
     <PreviewFrame>
       <div className="grid grid-cols-2 gap-4">
         <div className="rounded-2xl border border-border/60 bg-background p-5">
           <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-muted-foreground">
-            Light
+            {tx("Light")}
           </p>
           <p className="mt-3 font-serif text-lg leading-snug">
-            The Lord is my shepherd.
+            {tx("The Lord is my shepherd.")}
           </p>
         </div>
         <div
@@ -428,10 +436,10 @@ function DarkModePreview() {
           <p className="text-[10px] font-semibold uppercase tracking-[0.22em]"
             style={{ color: "#B88A3B" }}
           >
-            Dark
+            {tx("Dark")}
           </p>
           <p className="mt-3 font-serif text-lg leading-snug">
-            The Lord is my shepherd.
+            {tx("The Lord is my shepherd.")}
           </p>
         </div>
       </div>
@@ -440,6 +448,7 @@ function DarkModePreview() {
 }
 
 function LanguagesPreview() {
+  const tx = useTx();
   const langs = [
     { code: "EN", name: "English" },
     { code: "PT", name: "Português" },
@@ -465,11 +474,11 @@ function LanguagesPreview() {
               </span>
               {l.soon && (
                 <span className="text-[9px] uppercase tracking-widest text-muted-foreground">
-                  Soon
+                  {tx("Soon")}
                 </span>
               )}
             </div>
-            <p className="mt-1 text-[12px] text-muted-foreground">{l.name}</p>
+            <p className="mt-1 text-[12px] text-muted-foreground">{tx(l.name)}</p>
           </div>
         ))}
       </div>
@@ -478,6 +487,7 @@ function LanguagesPreview() {
 }
 
 function TogetherPreview() {
+  const tx = useTx();
   const m = [
     { n: "Ana", pct: 92, c: "var(--brand)" },
     { n: "Lucas", pct: 78, c: "var(--sage)" },
@@ -489,14 +499,14 @@ function TogetherPreview() {
         <div className="flex items-center gap-2 text-muted-foreground">
           <Users className="h-4 w-4" />
           <span className="text-[11px] uppercase tracking-widest">
-            This week together
+            {tx("This week together")}
           </span>
         </div>
         <span
           className="text-sm font-medium"
           style={{ color: "var(--brand)" }}
         >
-          12 · shared streak
+          {tx("12 · shared streak")}
         </span>
       </div>
       <div className="mt-5 space-y-3">
@@ -510,7 +520,7 @@ function TogetherPreview() {
             </span>
             <div className="flex-1">
               <div className="flex items-center justify-between text-sm">
-                <span>{x.n}</span>
+                <span>{tx(x.n)}</span>
                 <span className="text-muted-foreground">{x.pct}%</span>
               </div>
               <div className="mt-1.5 h-1 overflow-hidden rounded-full bg-[color:var(--surface-2)]">
@@ -528,15 +538,16 @@ function TogetherPreview() {
 }
 
 function FamilyPreview() {
+  const tx = useTx();
   return (
     <PreviewFrame>
       <div className="flex items-center gap-2">
         <PlanBadge kind="Coming Soon" />
         <span className="text-[11px] uppercase tracking-widest text-muted-foreground">
-          Family Mode
+          {tx("Family Mode")}
         </span>
       </div>
-      <h4 className="mt-4 font-serif text-2xl">Walk together as a household.</h4>
+      <h4 className="mt-4 font-serif text-2xl">{tx("Walk together as a household.")}</h4>
       <ul className="mt-5 space-y-3 text-[14px] text-foreground/85">
         {[
           "Age-appropriate versions for kids",
@@ -549,7 +560,7 @@ function FamilyPreview() {
               className="mt-0.5 h-4 w-4 shrink-0"
               style={{ color: "var(--sage)" }}
             />
-            {f}
+            {tx(f)}
           </li>
         ))}
       </ul>
@@ -558,15 +569,16 @@ function FamilyPreview() {
 }
 
 function ChurchPreview() {
+  const tx = useTx();
   return (
     <PreviewFrame>
       <div className="flex items-center gap-2">
         <PlanBadge kind="Coming Soon" />
         <span className="text-[11px] uppercase tracking-widest text-muted-foreground">
-          Church Groups
+          {tx("Church Groups")}
         </span>
       </div>
-      <h4 className="mt-4 font-serif text-2xl">A quiet space for your small group.</h4>
+      <h4 className="mt-4 font-serif text-2xl">{tx("A quiet space for your small group.")}</h4>
       <div className="mt-5 grid gap-3 sm:grid-cols-2">
         {[
           { t: "Weekly Study", d: "Shared plan for the group" },
@@ -578,8 +590,8 @@ function ChurchPreview() {
             key={c.t}
             className="rounded-xl border border-border/60 bg-background p-4"
           >
-            <p className="text-[13px] font-medium">{c.t}</p>
-            <p className="mt-1 text-[12px] text-muted-foreground">{c.d}</p>
+            <p className="text-[13px] font-medium">{tx(c.t)}</p>
+            <p className="mt-1 text-[12px] text-muted-foreground">{tx(c.d)}</p>
           </div>
         ))}
       </div>
@@ -588,6 +600,7 @@ function ChurchPreview() {
 }
 
 function AccessibilityPreview() {
+  const tx = useTx();
   return (
     <PreviewFrame>
       <div className="space-y-4">
@@ -603,14 +616,14 @@ function AccessibilityPreview() {
             className="flex items-center justify-between rounded-xl border border-border/60 bg-background px-4 py-3"
           >
             <div>
-              <p className="text-[13px] font-medium">{r.l}</p>
-              <p className="text-[11px] text-muted-foreground">{r.n}</p>
+              <p className="text-[13px] font-medium">{tx(r.l)}</p>
+              <p className="text-[11px] text-muted-foreground">{tx(r.n)}</p>
             </div>
             <span
               className="rounded-full border border-border/60 px-3 py-1 text-[11px]"
               style={{ color: "var(--walnut)" }}
             >
-              {r.v}
+              {tx(r.v)}
             </span>
           </div>
         ))}
@@ -620,6 +633,7 @@ function AccessibilityPreview() {
 }
 
 function CrossDevicePreview() {
+  const tx = useTx();
   return (
     <PreviewFrame>
       <div className="grid grid-cols-3 items-end gap-3">
@@ -628,14 +642,13 @@ function CrossDevicePreview() {
             className="text-[10px] font-semibold uppercase tracking-[0.22em]"
             style={{ color: "var(--brand)" }}
           >
-            Desktop
+            {tx("Desktop")}
           </p>
           <p className="mt-3 font-serif text-lg leading-snug">
-            The same journey, everywhere.
+            {tx("The same journey, everywhere.")}
           </p>
           <p className="mt-3 text-[11px] leading-relaxed text-muted-foreground">
-            “Your word is a lamp to my feet and a light to my path.” — Psalm
-            119:105
+            {tx("“Your word is a lamp to my feet and a light to my path.” — Psalm 119:105")}
           </p>
           <div className="mt-4 flex items-center justify-between rounded-lg border border-border/60 px-3 py-2">
             <span className="text-[11px] text-muted-foreground">
@@ -645,7 +658,7 @@ function CrossDevicePreview() {
               className="text-[11px] font-medium"
               style={{ color: "var(--walnut)" }}
             >
-              6 / 8 words
+              {tx("6 / 8 words")}
             </span>
           </div>
         </div>
@@ -654,10 +667,10 @@ function CrossDevicePreview() {
             className="text-[9px] font-semibold uppercase tracking-[0.22em]"
             style={{ color: "var(--brand)" }}
           >
-            Mobile
+            {tx("Mobile")}
           </p>
           <p className="mt-2 font-serif text-[13px] leading-snug">
-            Read anywhere.
+            {tx("Read anywhere.")}
           </p>
           <div className="mt-3 space-y-1.5">
             {["Read", "Reflect", "Pray", "Word search"].map((s) => (
@@ -665,7 +678,7 @@ function CrossDevicePreview() {
                 key={s}
                 className="rounded-md border border-border/60 px-2 py-1.5 text-[10px] text-muted-foreground"
               >
-                {s}
+                {tx(s)}
               </div>
             ))}
           </div>
@@ -1176,6 +1189,7 @@ const ACCORDION: { category: string; items: AccItem[] }[] = [
 /* ---------- Page ---------- */
 
 function FeaturesPage() {
+  const tx = useTx();
   return (
     <SiteLayout>
       {/* Hero */}
@@ -1197,24 +1211,23 @@ function FeaturesPage() {
               className="h-1.5 w-1.5 rounded-full"
               style={{ background: "var(--brand)" }}
             />
-            Features
+            {tx("Features")}
           </span>
           <h1 className="mt-6 font-serif text-[40px] leading-[1.05] tracking-tight sm:text-[52px] md:text-[64px]">
-            Everything you need to build a daily habit in{" "}
-            <span style={{ color: "var(--brand)" }}>God's Word.</span>
+            {tx("Everything you need to build a daily habit in")}{" "}
+            <span style={{ color: "var(--brand)" }}>{tx("God's Word.")}</span>
           </h1>
           <p className="mx-auto mt-6 max-w-2xl text-[15px] leading-relaxed text-muted-foreground md:text-lg">
-            Discover how every feature works together to create a peaceful,
-            meaningful and consistent Scripture experience.
+            {tx("Discover how every feature works together to create a peaceful, meaningful and consistent Scripture experience.")}
           </p>
           <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
             <Button asChild size="lg" variant="editorial" className="group h-12 px-6 text-[15px] sm:min-w-[180px]">
               <Link to="/signup">
-                Start Free <ArrowRight className="ml-1 h-4 w-4 transition-transform duration-300 ease-out group-hover:translate-x-1" />
+                {tx("Start Free")}{" "} <ArrowRight className="ml-1 h-4 w-4 transition-transform duration-300 ease-out group-hover:translate-x-1" />
               </Link>
             </Button>
             <Button asChild size="lg" variant="editorialOutline" className="h-12 px-6 text-[15px] sm:min-w-[180px]">
-              <Link to="/pricing">See Pricing</Link>
+              <Link to="/pricing">{tx("See Pricing")}</Link>
             </Button>
           </div>
         </div>
@@ -1240,14 +1253,14 @@ function FeaturesPage() {
                       className="mt-6 text-[11px] font-semibold uppercase tracking-[0.22em]"
                       style={{ color: "var(--walnut)" }}
                     >
-                      {f.eyebrow}
+                      {tx(f.eyebrow)}
                     </p>
                   )}
                   <h2 className={`font-serif text-3xl leading-[1.1] md:text-[40px] ${f.eyebrow ? "mt-2" : ""}`}>
-                    {f.title}
+                    {tx(f.title)}
                   </h2>
                   <p className="mt-4 max-w-md text-[15px] leading-relaxed text-muted-foreground md:text-base">
-                    {f.description}
+                    {tx(f.description)}
                   </p>
                   <ul className="mt-6 space-y-2.5">
                     {f.benefits.map((b) => (
@@ -1259,7 +1272,7 @@ function FeaturesPage() {
                           className="mt-0.5 h-4 w-4 shrink-0"
                           style={{ color: "var(--brand)" }}
                         />
-                        {b}
+                        {tx(b)}
                       </li>
                     ))}
                   </ul>
@@ -1284,14 +1297,13 @@ function FeaturesPage() {
               className="mb-3 text-[11px] font-semibold uppercase tracking-[0.22em]"
               style={{ color: "var(--brand)" }}
             >
-              Feature guide
+              {tx("Feature guide")}
             </p>
             <h2 className="font-serif text-3xl leading-tight md:text-[44px]">
-              Everything explained, in one calm place.
+              {tx("Everything explained, in one calm place.")}
             </h2>
             <p className="mt-4 text-base leading-relaxed text-muted-foreground md:text-lg">
-              Browse by category to see what each feature is, who it's for and
-              how it works today.
+              {tx("Browse by category to see what each feature is, who it's for and how it works today.")}
             </p>
           </div>
           <div className="space-y-12">
@@ -1301,7 +1313,7 @@ function FeaturesPage() {
                   className="mb-4 text-[11px] font-semibold uppercase tracking-[0.22em]"
                   style={{ color: "var(--walnut)" }}
                 >
-                  {cat.category}
+                  {tx(cat.category)}
                 </p>
                 <Accordion type="single" collapsible className="w-full">
                   {cat.items.map((it, idx) => (
@@ -1312,7 +1324,7 @@ function FeaturesPage() {
                     >
                       <AccordionTrigger className="text-left text-[15px] font-medium">
                         <span className="flex items-center gap-3">
-                          <span>{it.q}</span>
+                          <span>{tx(it.q)}</span>
                           <PlanBadge kind={it.status} />
                         </span>
                       </AccordionTrigger>
@@ -1323,27 +1335,27 @@ function FeaturesPage() {
                               className="text-[10px] font-semibold uppercase tracking-[0.22em]"
                               style={{ color: "var(--brand)" }}
                             >
-                              What
+                              {tx("What")}
                             </p>
-                            <p className="mt-2 text-foreground/85">{it.what}</p>
+                            <p className="mt-2 text-foreground/85">{tx(it.what)}</p>
                           </div>
                           <div>
                             <p
                               className="text-[10px] font-semibold uppercase tracking-[0.22em]"
                               style={{ color: "var(--brand)" }}
                             >
-                              Who
+                              {tx("Who")}
                             </p>
-                            <p className="mt-2 text-foreground/85">{it.who}</p>
+                            <p className="mt-2 text-foreground/85">{tx(it.who)}</p>
                           </div>
                           <div>
                             <p
                               className="text-[10px] font-semibold uppercase tracking-[0.22em]"
                               style={{ color: "var(--brand)" }}
                             >
-                              How
+                              {tx("How")}
                             </p>
-                            <p className="mt-2 text-foreground/85">{it.how}</p>
+                            <p className="mt-2 text-foreground/85">{tx(it.how)}</p>
                           </div>
                         </div>
                       </AccordionContent>
@@ -1360,17 +1372,17 @@ function FeaturesPage() {
       <section className="border-t border-border/60">
         <div className="mx-auto max-w-3xl px-5 py-24 text-center sm:px-6 md:py-32">
           <h2 className="font-serif text-3xl leading-tight md:text-5xl">
-            Begin your journey today.
+            {tx("Begin your journey today.")}
           </h2>
           <p className="mx-auto mt-4 max-w-xl text-base text-muted-foreground md:text-lg">
-            Spend a few meaningful minutes each day growing in God's Word.
+            {tx("Spend a few meaningful minutes each day growing in God's Word.")}
           </p>
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
             <Button asChild size="lg" variant="editorial" className="group h-12 px-6 text-[15px] sm:min-w-[180px]">
-              <Link to="/signup">Start Free <ArrowRight className="ml-1 h-4 w-4 transition-transform duration-300 ease-out group-hover:translate-x-1" /></Link>
+              <Link to="/signup">{tx("Start Free")}{" "} <ArrowRight className="ml-1 h-4 w-4 transition-transform duration-300 ease-out group-hover:translate-x-1" /></Link>
             </Button>
             <Button asChild size="lg" variant="editorialOutline" className="h-12 px-6 text-[15px] sm:min-w-[180px]">
-              <Link to="/today">View Today's Journey</Link>
+              <Link to="/today">{tx("View Today's Journey")}</Link>
             </Button>
           </div>
         </div>
