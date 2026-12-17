@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 import { LumenaLogo } from "./LumenaLogo";
 import { NotificationsMenu } from "./NotificationsMenu";
+import { DarkModeToggle } from "./DarkModeToggle";
 import { InstallPrompt } from "./InstallPrompt";
 import { haptics } from "@/lib/mobile/haptics";
 import { useHideOnScroll } from "@/lib/mobile/useHideOnScroll";
@@ -147,6 +148,7 @@ export function AppShell({
                   {collapsed ? "···" : t("nav.settings")}
                 </Link>
                 <LanguageSelector />
+                <DarkModeToggle variant="compact" />
               </div>
             </div>
           </div>
@@ -155,15 +157,17 @@ export function AppShell({
           {/* Compact app header: fixed height, blurred, slides away on scroll
               down and returns on the first upward gesture. */}
           <header
-            className={`app-topbar sticky top-0 z-40 flex h-14 items-center justify-between px-5 md:hidden ${
+            className={`app-topbar sticky top-0 z-40 flex h-14 items-center justify-between gap-2 px-3 md:hidden ${
               headerHidden ? "app-topbar--hidden" : ""
             }`}
           >
-            <Link to="/my-journey" className="tap-scale flex items-center">
-              <LumenaLogo size="sm" />
+            <Link to="/my-journey" className="tap-scale flex shrink-0 items-center">
+              <span className="min-[440px]:hidden"><LumenaLogo variant="mark" size="sm" /></span>
+              <span className="hidden min-[440px]:inline-flex"><LumenaLogo size="sm" /></span>
             </Link>
             <div className="flex items-center gap-1.5">
               <LanguageSelector />
+              <DarkModeToggle variant="compact" />
               <NotificationsMenu />
               {/* Progress has no slot in the five-tab bar, so it lives here. */}
               <Link
