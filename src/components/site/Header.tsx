@@ -265,8 +265,8 @@ export function Header() {
       </div>
 
       {open && (
-        <div className="border-t border-border/50 bg-background lg:hidden">
-          <div className="mx-auto flex max-w-7xl flex-col gap-1 px-5 py-5 sm:px-6">
+        <div className="max-h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain border-t border-border/50 bg-background lg:hidden">
+          <div className="mx-auto flex max-w-7xl flex-col gap-1 px-5 pt-3 pb-[calc(1.25rem+env(safe-area-inset-bottom))] sm:px-6">
             {signedIn && (
               <>
                 <div className="mb-3 rounded-2xl border border-border/60 bg-secondary/30 p-4">
@@ -320,7 +320,7 @@ export function Header() {
                 <div key={n.href} className="-mx-5 sm:-mx-6">
                   {renderLink(
                     n,
-                    `block rounded-lg px-4 py-3.5 text-base transition ${
+                    `block rounded-lg px-4 py-3 text-base transition ${
                       active
                         ? "bg-secondary/60 font-medium text-foreground"
                         : "text-muted-foreground hover:bg-secondary hover:text-foreground"
@@ -338,7 +338,7 @@ export function Header() {
                 role="switch"
                 aria-checked={isDark}
                 onClick={() => setMode(isDark ? "light" : "dark")}
-                className="flex h-14 w-full items-center gap-3 px-5 text-base text-muted-foreground transition hover:bg-secondary hover:text-foreground sm:px-6"
+                className="flex h-12 w-full items-center gap-3 px-5 text-base text-muted-foreground transition hover:bg-secondary hover:text-foreground sm:px-6"
               >
                 {isDark ? <Moon className="h-5 w-5" /> : <Sun className="h-5 w-5" />}
                 <span className="flex-1 text-left">{t("header.darkMode")}</span>
