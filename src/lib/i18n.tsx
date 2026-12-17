@@ -3609,6 +3609,64 @@ Object.assign(en, PERSONAL_EN);
 Object.assign(pt, PERSONAL_PT);
 Object.assign(es, PERSONAL_ES);
 
+const AREA_EN: Dict = {
+  "app.home.todayAction": "Today's journey",
+  "progress.tab.overview": "Overview",
+  "progress.tab.times": "Times",
+  "progress.tab.milestones": "Milestones",
+  "progress.achieved": "Reached milestones",
+  "progress.upcoming": "Coming up",
+  "progress.upcoming.empty": "No upcoming milestones right now.",
+  "nav.group.personal": "My space",
+  "nav.group.journey": "My walk",
+  "nav.group.explore": "Explore",
+  "nav.account": "Account and preferences",
+  "account.menu.sub": "Your profile, shortcuts and preferences.",
+  "profile.category.consistency": "Consistency",
+  "profile.category.journey": "Journey progress",
+  "profile.category.shared": "Shared journey",
+  "profile.category.personal": "Personal growth",
+};
+const AREA_PT: Dict = {
+  "app.home.todayAction": "Jornada de hoje",
+  "progress.tab.overview": "Visão geral",
+  "progress.tab.times": "Tempos",
+  "progress.tab.milestones": "Conquistas",
+  "progress.achieved": "Marcos alcançados",
+  "progress.upcoming": "Próximos marcos",
+  "progress.upcoming.empty": "Nenhum próximo marco no momento.",
+  "nav.group.personal": "Minha área",
+  "nav.group.journey": "Minha caminhada",
+  "nav.group.explore": "Explorar",
+  "nav.account": "Conta e preferências",
+  "account.menu.sub": "Seu perfil, atalhos e preferências.",
+  "profile.category.consistency": "Constância",
+  "profile.category.journey": "Progresso da jornada",
+  "profile.category.shared": "Jornada compartilhada",
+  "profile.category.personal": "Crescimento pessoal",
+};
+const AREA_ES: Dict = {
+  "app.home.todayAction": "Jornada de hoy",
+  "progress.tab.overview": "Resumen",
+  "progress.tab.times": "Tiempos",
+  "progress.tab.milestones": "Logros",
+  "progress.achieved": "Hitos alcanzados",
+  "progress.upcoming": "Próximos hitos",
+  "progress.upcoming.empty": "No hay próximos hitos en este momento.",
+  "nav.group.personal": "Mi espacio",
+  "nav.group.journey": "Mi camino",
+  "nav.group.explore": "Explorar",
+  "nav.account": "Cuenta y preferencias",
+  "account.menu.sub": "Tu perfil, accesos y preferencias.",
+  "profile.category.consistency": "Constancia",
+  "profile.category.journey": "Progreso de la jornada",
+  "profile.category.shared": "Jornada compartida",
+  "profile.category.personal": "Crecimiento personal",
+};
+Object.assign(en, AREA_EN);
+Object.assign(pt, AREA_PT);
+Object.assign(es, AREA_ES);
+
 const XMAS_EN: Dict = {
   "xmas.eyebrow": "Christmas journey",
   "xmas.day": "Day {n} of {total}",

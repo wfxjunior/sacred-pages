@@ -15,14 +15,15 @@ import {
   User,
   Users,
   Feather,
+  Settings,
 } from "lucide-react";
 import { LumenaLogo } from "./LumenaLogo";
 import { NotificationsMenu } from "./NotificationsMenu";
+import { AccountMenu } from "./AccountMenu";
 import { DarkModeToggle } from "./DarkModeToggle";
 import { InstallPrompt } from "./InstallPrompt";
 import { haptics } from "@/lib/mobile/haptics";
 import { useHideOnScroll } from "@/lib/mobile/useHideOnScroll";
-import { useCurrentUser } from "@/lib/auth/useCurrentUser";
 
 const COLLAPSE_KEY = "lumena:sidebar:collapsed";
 
@@ -37,7 +38,6 @@ export function AppShell({
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const [collapsed, setCollapsed] = useState(false);
   const headerHidden = useHideOnScroll();
-  const user = useCurrentUser();
 
   useEffect(() => {
     try {
@@ -62,17 +62,30 @@ export function AppShell({
     { to: "/my-journey", label: t("nav.myJourney"), icon: Home },
     { to: "/today", label: t("nav.today"), icon: Sparkles },
     { to: "/devotional", label: t("nav.devotional"), icon: BookHeart },
-    { to: "/play", label: t("nav.play"), icon: Puzzle },
     { to: "/collections", label: t("nav.collections"), icon: BookOpen },
+    { to: "/play", label: t("nav.play"), icon: Puzzle },
     { to: "/together", label: t("nav.together"), icon: Users },
     { to: "/progress", label: t("nav.progress"), icon: Compass },
     { to: "/journal", label: t("nav.journal"), icon: Feather },
     { to: "/favorites", label: t("nav.favorites"), icon: Heart },
     { to: "/profile", label: t("nav.profile"), icon: User },
   ];
+  const desktopGroups = [
+    {
+      label: t("nav.group.personal"),
+      items: items.filter((item) => ["/my-journey", "/today", "/devotional"].includes(item.to)),
+    },
+    {
+      label: t("nav.group.journey"),
+      items: items.filter((item) => ["/progress", "/journal", "/favorites"].includes(item.to)),
+    },
+    {
+      label: t("nav.group.explore"),
+      items: items.filter((item) => ["/collections", "/play", "/together"].includes(item.to)),
+    },
+  ];
   // The bottom bar carries the five destinations a reader needs on a phone.
-  // The Devotional sits in the middle as the daily reading; Profile moved to
-  // the avatar in the top bar, the way phone apps place the account.
+  // Secondary destinations and preferences live in the avatar's account sheet.
   const mobileOrder = ["/my-journey", "/today", "/devotional", "/play", "/collections"];
   // Phone labels are shortened so five tabs never wrap or truncate.
   const shortLabels: Record<string, string> = {
@@ -113,40 +126,62 @@ export function AppShell({
                 <PanelLeft className="h-4 w-4" strokeWidth={1.5} />
               </button>
             </div>
-            <nav className="flex-1 border-t border-border/50">
-              {items.map((i) => {
-                const active = pathname === i.to || pathname.startsWith(`${i.to}/`);
-                const Icon = i.icon;
-                return (
-                  <Link
-                    key={i.to}
-                    to={i.to}
-                    title={collapsed ? i.label : undefined}
-                    className={`flex items-center border-b border-border/50 text-[13px] transition ${
-                      collapsed ? "justify-center px-0 py-3" : "gap-3 px-4 py-2.5"
-                    } ${
-                      active
-                        ? "bg-secondary/70 text-foreground"
-                        : "text-muted-foreground hover:bg-secondary/40 hover:text-foreground"
-                    }`}
-                  >
-                    <Icon className="h-[17px] w-[17px] shrink-0" strokeWidth={1.5} />
-                    {!collapsed && <span className="truncate">{i.label}</span>}
-                  </Link>
-                );
-              })}
+            <nav className="flex-1 overflow-y-auto border-t border-border/50 px-2 py-3">
+              <div className="space-y-5">
+                {desktopGroups.map((group) => (
+                  <div key={group.label}>
+                    {!collapsed && (
+                      <p className="mb-1.5 px-2 text-[9px] font-semibold uppercase tracking-[0.18em] text-muted-foreground/70">
+                        {group.label}
+                      </p>
+                    )}
+                    <div className="space-y-0.5">
+                      {group.items.map((i) => {
+                        const active = pathname === i.to || pathname.startsWith(`${i.to}/`);
+                        const Icon = i.icon;
+                        return (
+                          <Link
+                            key={i.to}
+                            to={i.to}
+                            title={collapsed ? i.label : undefined}
+                            className={`flex items-center rounded-lg text-[13px] transition ${
+                              collapsed ? "justify-center px-0 py-3" : "gap-3 px-2.5 py-2.5"
+                            } ${
+                              active
+                                ? "bg-secondary/70 text-foreground"
+                                : "text-muted-foreground hover:bg-secondary/40 hover:text-foreground"
+                            }`}
+                          >
+                            <Icon className="h-[17px] w-[17px] shrink-0" strokeWidth={1.5} />
+                            {!collapsed && <span className="truncate">{i.label}</span>}
+                          </Link>
+                        );
+                      })}
+                    </div>
+                  </div>
+                ))}
+              </div>
             </nav>
-            <div className={`border-t border-border/50 py-3 ${collapsed ? "px-2" : "px-4"}`}>
-              <div
-                className={`flex items-center gap-2 ${collapsed ? "flex-col" : "justify-between"}`}
-              >
+            <div className={`border-t border-border/50 py-3 ${collapsed ? "px-2" : "px-3"}`}>
+              <div className="space-y-0.5">
+                <Link
+                  to="/profile"
+                  title={collapsed ? t("nav.profile") : undefined}
+                  className={`flex min-h-9 items-center rounded-lg text-xs text-muted-foreground transition hover:bg-secondary/50 hover:text-foreground ${collapsed ? "justify-center" : "gap-3 px-2.5"}`}
+                >
+                  <User className="h-4 w-4 shrink-0" strokeWidth={1.5} />
+                  {!collapsed && <span className="truncate">{t("nav.profile")}</span>}
+                </Link>
                 <Link
                   to="/settings"
-                  title={t("nav.settings")}
-                  className="truncate text-xs text-muted-foreground hover:text-foreground"
+                  title={collapsed ? t("nav.settings") : undefined}
+                  className={`flex min-h-9 items-center rounded-lg text-xs text-muted-foreground transition hover:bg-secondary/50 hover:text-foreground ${collapsed ? "justify-center" : "gap-3 px-2.5"}`}
                 >
-                  {collapsed ? "···" : t("nav.settings")}
+                  <Settings className="h-4 w-4 shrink-0" strokeWidth={1.5} />
+                  {!collapsed && <span className="truncate">{t("nav.settings")}</span>}
                 </Link>
+              </div>
+              <div className={`mt-2 flex items-center gap-1 ${collapsed ? "flex-col" : "justify-end"}`}>
                 <LanguageSelector />
                 <DarkModeToggle variant="compact" />
               </div>
@@ -166,8 +201,6 @@ export function AppShell({
               <span className="hidden min-[440px]:inline-flex"><LumenaLogo size="sm" /></span>
             </Link>
             <div className="flex items-center gap-1.5">
-              <LanguageSelector />
-              <DarkModeToggle variant="compact" />
               <NotificationsMenu />
               {/* Progress has no slot in the five-tab bar, so it lives here. */}
               <Link
@@ -180,20 +213,7 @@ export function AppShell({
               >
                 <Compass className="h-5 w-5" strokeWidth={1.6} />
               </Link>
-              <Link
-                to="/profile"
-                aria-label={t("nav.profile")}
-                aria-current={pathname === "/profile" ? "page" : undefined}
-                className="tap-scale grid h-10 w-10 shrink-0 place-items-center overflow-hidden rounded-full bg-primary text-[13px] font-semibold text-primary-foreground"
-              >
-                {user.avatarUrl ? (
-                  <img src={user.avatarUrl} alt="" className="h-full w-full object-cover" />
-                ) : user.userId ? (
-                  user.initial
-                ) : (
-                  <User className="h-5 w-5" strokeWidth={1.6} />
-                )}
-              </Link>
+              <AccountMenu />
             </div>
           </header>
           <main
