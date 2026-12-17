@@ -8,14 +8,19 @@ export function CatalogGrid({
   limit,
   offset = 0,
   className = "grid gap-5 sm:grid-cols-2 lg:grid-cols-3",
+  excludeIds,
 }: {
   limit?: number;
   offset?: number;
   className?: string;
+  /** Collections to leave out, e.g. the ones already shown under Continue. */
+  excludeIds?: readonly string[];
 }) {
   const { data, isLoading } = useCatalogCollections();
   const progressMap = useCollectionProgressMap();
-  const items = (data ?? []).slice(offset, limit ? offset + limit : undefined);
+  const items = (data ?? [])
+    .filter((c) => !excludeIds?.includes(c.id))
+    .slice(offset, limit ? offset + limit : undefined);
 
   if (isLoading) {
     return (

@@ -47,12 +47,6 @@ export const TODAY = {
   words: ["GRACE", "FAITH", "PEACE", "PRAYER", "HOPE", "GRATITUDE"],
 };
 
-export const MILESTONES = [
-  { label: "7-day streak", date: "Yesterday" },
-  { label: "Completed: Psalms of Trust", date: "3 days ago" },
-  { label: "20 journeys explored", date: "Last week" },
-];
-
 export const SELECTION_COLORS = [
   { key: "gold", label: "Gold", value: "oklch(0.635 0.115 70)" },
   { key: "blue", label: "Blue", value: "oklch(0.58 0.09 250)" },

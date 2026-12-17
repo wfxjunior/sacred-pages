@@ -218,6 +218,10 @@ export const journeyApi = {
     return historyService.totalTimeMs(userId);
   },
 
+  async completedJourneyIds(userId: string): Promise<string[]> {
+    return historyService.completedJourneyIds(userId);
+  },
+
   // -------------------------------------------------------------------------
   // Sharing
   // -------------------------------------------------------------------------

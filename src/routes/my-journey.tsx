@@ -3,14 +3,16 @@ import { AppShell } from "@/components/site/AppShell";
 import { PullToRefresh } from "@/components/site/PullToRefresh";
 import { HeroPreview } from "@/components/site/HeroPreview";
 import { Button } from "@/components/ui/button";
-import { MILESTONES } from "@/lib/mock-data";
+import { RecentMilestones } from "@/components/site/RecentMilestones";
+import { ContinueSection } from "@/components/site/ContinueSection";
+import { useContinue } from "@/lib/journey/useContinue";
 import { useTodayContent } from "@/lib/content/today";
 import { CatalogGrid } from "@/components/site/CatalogGrid";
 import { useI18n } from "@/lib/i18n";
 import { useCurrentUser } from "@/lib/auth/useCurrentUser";
 import { useConsistency, useConsistencyWindow } from "@/lib/journey/hooks";
 import { useDayPart } from "@/lib/time/useDayPart";
-import { Puzzle } from "lucide-react";
+import { ArrowRight, Puzzle } from "lucide-react";
 import { RequireAuth, PRIVATE_ROUTE_META } from "@/components/site/RequireAuth";
 
 export const Route = createFileRoute("/my-journey")({
@@ -40,6 +42,7 @@ function MyJourney() {
   const week = useConsistencyWindow(7);
   // The same published journey the Today screen opens, in the reader's language.
   const TODAY = useTodayContent();
+  const resume = useContinue();
   return (
     <AppShell>
       <PullToRefresh onRefresh={() => window.location.reload()}>
@@ -75,10 +78,19 @@ function MyJourney() {
             </div>
           </div>
           <div className="grid gap-4">
-            <StatCard
-              label={t("app.streak")}
-              value={signedIn ? `${summary.currentRun} ${t("app.days")}` : "—"}
-            />
+            <Link
+              to="/progress"
+              className="group rounded-2xl border border-border bg-card p-6 transition hover:border-[color:var(--gold)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--gold)]"
+            >
+              <p className="text-xs uppercase tracking-widest text-muted-foreground">{t("app.streak")}</p>
+              <p className="mt-2 font-serif text-4xl">
+                {signedIn ? `${summary.currentRun} ${t("app.days")}` : "—"}
+              </p>
+              <p className="mt-3 inline-flex items-center gap-1.5 text-sm font-medium" style={{ color: "var(--walnut)" }}>
+                {t("app.viewProgress")}
+                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+              </p>
+            </Link>
             <div className="rounded-2xl border border-border bg-card p-6">
               <p className="text-xs uppercase tracking-widest text-muted-foreground">{t("app.week")}</p>
               <div className="mt-4 grid grid-cols-7 gap-1.5">
@@ -118,40 +130,24 @@ function MyJourney() {
 
         <section>
           <h2 className="font-serif text-2xl">{t("app.continue")}</h2>
-          <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            <CatalogGrid limit={3} className="contents" />
-          </div>
+          <ContinueSection resume={resume} />
         </section>
 
         <section>
           <h2 className="font-serif text-2xl">{t("app.recommended")}</h2>
           <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            <CatalogGrid limit={3} offset={3} className="contents" />
+            <CatalogGrid limit={3} excludeIds={resume.startedIds} className="contents" />
           </div>
         </section>
 
         <section>
           <h2 className="font-serif text-2xl">{t("app.milestones")}</h2>
-          <ul className="mt-6 divide-y divide-border rounded-2xl border border-border bg-card">
-            {MILESTONES.map((m) => (
-              <li key={m.label} className="flex items-center justify-between px-6 py-4 text-sm">
-                <span>{m.label}</span>
-                <span className="text-muted-foreground">{m.date}</span>
-              </li>
-            ))}
-          </ul>
+          <div className="mt-6 rounded-2xl border border-border bg-card px-6">
+            <RecentMilestones rowClassName="py-4" />
+          </div>
         </section>
       </div>
       </PullToRefresh>
     </AppShell>
-  );
-}
-
-function StatCard({ label, value }: { label: string; value: string }) {
-  return (
-    <div className="rounded-2xl border border-border bg-card p-6">
-      <p className="text-xs uppercase tracking-widest text-muted-foreground">{label}</p>
-      <p className="mt-2 font-serif text-4xl">{value}</p>
-    </div>
   );
 }

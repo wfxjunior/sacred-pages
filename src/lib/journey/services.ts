@@ -829,6 +829,12 @@ export class HistoryService {
   async totalTimeMs(userId: string): Promise<number> {
     return this.repo.totalTimeMs(userId);
   }
+
+  /** Ids of the journeys the reader has completed at least once. */
+  async completedJourneyIds(userId: string): Promise<string[]> {
+    const rows = await this.repo.listJourneyProgress(userId);
+    return rows.filter((row) => row.completion_count > 0).map((row) => row.journey_id);
+  }
 }
 
 // ---------------------------------------------------------------------------

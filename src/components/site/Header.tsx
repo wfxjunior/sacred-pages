@@ -134,7 +134,7 @@ export function Header() {
     : "sticky top-0 z-40 w-full border-b border-border/50 bg-background/75 backdrop-blur-xl";
 
   const navLink = (active: boolean) =>
-    `relative text-[13px] font-medium transition ${
+    `relative whitespace-nowrap text-[13px] font-medium transition ${
       active
         ? "text-foreground after:absolute after:-bottom-1.5 after:left-0 after:h-0.5 after:w-full after:rounded-full after:bg-foreground"
         : "text-muted-foreground hover:text-foreground"
@@ -181,15 +181,30 @@ export function Header() {
         <div className="hidden items-center gap-4 lg:flex">
           {signedIn ? (
             <>
+              {/* A signed-in reader's way back to their own space from any
+                  public page: their home and their progress. */}
+              <Link
+                to="/my-journey"
+                className="whitespace-nowrap text-[13px] font-medium text-foreground transition hover:opacity-70"
+              >
+                {t("nav.myJourney")}
+              </Link>
+              <Link
+                to="/progress"
+                className="whitespace-nowrap text-[13px] font-medium text-muted-foreground transition hover:text-foreground"
+              >
+                {t("nav.progress")}
+              </Link>
               <Link
                 to="/today"
-                className="px-3 text-[13px] font-medium text-muted-foreground transition hover:text-foreground"
+                className="hidden whitespace-nowrap text-[13px] font-medium text-muted-foreground transition hover:text-foreground 2xl:inline"
               >
                 {t("nav.today")}
               </Link>
               <Link
                 to="/profile"
-                className="inline-flex items-center gap-2 rounded-full border border-border/70 py-1 pl-1 pr-3 text-[13px] font-medium transition hover:bg-secondary"
+                aria-label={user.displayName ?? t("nav.profile")}
+                className="inline-flex shrink-0 items-center gap-2 rounded-full border border-border/70 p-1 text-[13px] font-medium transition hover:bg-secondary xl:pr-3"
               >
                 <span
                   className="grid h-7 w-7 place-items-center overflow-hidden rounded-full text-[12px] font-semibold text-white"
@@ -201,7 +216,7 @@ export function Header() {
                     user.initial
                   )}
                 </span>
-                <span className="max-w-[140px] truncate">{user.displayName}</span>
+                <span className="hidden max-w-[140px] truncate xl:inline">{user.displayName}</span>
               </Link>
             </>
           ) : (
@@ -276,12 +291,24 @@ export function Header() {
                   <Button
                     asChild
                     size="default"
-                    className="mt-4 w-full rounded-full bg-[#2B2B2B] text-base text-white hover:bg-[#2B2B2B]/90"
+                    className="mt-4 w-full rounded-full bg-[#2B2B2B] text-base text-white hover:bg-[#2B2B2B]/90 dark:bg-[#F5F2EB] dark:text-[#171817] dark:hover:bg-white"
                   >
-                    <Link to="/today" onClick={() => setOpen(false)}>
-                      {t("nav.today")}
+                    <Link to="/my-journey" onClick={() => setOpen(false)}>
+                      {t("nav.myJourney")}
                     </Link>
                   </Button>
+                  <div className="mt-2 grid grid-cols-2 gap-2">
+                    <Button asChild variant="outline" className="h-11 rounded-full px-2 text-sm">
+                      <Link to="/today" onClick={() => setOpen(false)}>
+                        <span className="truncate">{t("nav.today")}</span>
+                      </Link>
+                    </Button>
+                    <Button asChild variant="outline" className="h-11 rounded-full px-2 text-sm">
+                      <Link to="/progress" onClick={() => setOpen(false)}>
+                        <span className="truncate">{t("nav.progress")}</span>
+                      </Link>
+                    </Button>
+                  </div>
                 </div>
                 <div className="-mx-5 mb-3 h-px bg-border/30 sm:-mx-6" />
               </>

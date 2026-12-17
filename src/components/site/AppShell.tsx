@@ -162,9 +162,20 @@ export function AppShell({
             <Link to="/my-journey" className="tap-scale flex items-center">
               <LumenaLogo size="sm" />
             </Link>
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-1.5">
               <LanguageSelector />
               <NotificationsMenu />
+              {/* Progress has no slot in the five-tab bar, so it lives here. */}
+              <Link
+                to="/progress"
+                aria-label={t("nav.progress")}
+                aria-current={pathname === "/progress" ? "page" : undefined}
+                className={`tap-scale grid h-10 w-10 shrink-0 place-items-center rounded-full transition-colors ${
+                  pathname === "/progress" ? "bg-primary/12 text-primary" : "text-muted-foreground"
+                }`}
+              >
+                <Compass className="h-5 w-5" strokeWidth={1.6} />
+              </Link>
               <Link
                 to="/profile"
                 aria-label={t("nav.profile")}

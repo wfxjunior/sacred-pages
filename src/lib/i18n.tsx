@@ -3564,6 +3564,50 @@ Object.assign(en, DEVO_EN);
 Object.assign(pt, DEVO_PT);
 Object.assign(es, DEVO_ES);
 
+// The signed-in home: real progress only, so these also cover the empty states.
+const PERSONAL_EN: Dict = {
+  "app.continue": "Pick up where you left off",
+  "app.continue.progress": "{done} of {total} journeys",
+  "app.continue.next": "Next journey",
+  "app.continue.cta": "Continue",
+  "app.continue.viewCollection": "View collection",
+  "app.continue.emptyTitle": "Nothing in progress yet",
+  "app.continue.emptyBody":
+    "Finish a journey from any collection and it will wait for you here, ready to continue.",
+  "app.continue.emptyCta": "Explore the library",
+  "app.milestones.empty": "Your milestones will appear here as you complete journeys.",
+  "app.viewProgress": "See my progress",
+};
+const PERSONAL_PT: Dict = {
+  "app.continue": "Continue de onde parou",
+  "app.continue.progress": "{done} de {total} jornadas",
+  "app.continue.next": "Próxima jornada",
+  "app.continue.cta": "Continuar",
+  "app.continue.viewCollection": "Ver coleção",
+  "app.continue.emptyTitle": "Nada em andamento ainda",
+  "app.continue.emptyBody":
+    "Conclua uma jornada de qualquer coleção e ela ficará aqui, pronta para você continuar.",
+  "app.continue.emptyCta": "Explorar a biblioteca",
+  "app.milestones.empty": "Seus marcos aparecem aqui conforme você conclui jornadas.",
+  "app.viewProgress": "Ver meu progresso",
+};
+const PERSONAL_ES: Dict = {
+  "app.continue": "Continúa donde lo dejaste",
+  "app.continue.progress": "{done} de {total} jornadas",
+  "app.continue.next": "Próxima jornada",
+  "app.continue.cta": "Continuar",
+  "app.continue.viewCollection": "Ver colección",
+  "app.continue.emptyTitle": "Nada en curso todavía",
+  "app.continue.emptyBody":
+    "Completa una jornada de cualquier colección y te esperará aquí, lista para continuar.",
+  "app.continue.emptyCta": "Explorar la biblioteca",
+  "app.milestones.empty": "Tus hitos aparecerán aquí a medida que completes jornadas.",
+  "app.viewProgress": "Ver mi progreso",
+};
+Object.assign(en, PERSONAL_EN);
+Object.assign(pt, PERSONAL_PT);
+Object.assign(es, PERSONAL_ES);
+
 const dictionaries: Record<Locale, Dict> = { en, pt, es };
 
 export const LOCALES: { code: Locale; label: string; short: string }[] = [

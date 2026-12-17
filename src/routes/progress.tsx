@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { AppShell } from "@/components/site/AppShell";
-import { MILESTONES } from "@/lib/mock-data";
+import { RecentMilestones } from "@/components/site/RecentMilestones";
 import { useI18n } from "@/lib/i18n";
 import { useConsistency, useConsistencyWindow, useProgressStats } from "@/lib/journey/hooks";
 import { RequireAuth, PRIVATE_ROUTE_META } from "@/components/site/RequireAuth";
@@ -81,14 +81,7 @@ function ProgressPage() {
 
         <div className="rounded-2xl border border-border bg-card p-6 md:p-8">
           <h2 className="font-serif text-2xl">{t("progress.milestones")}</h2>
-          <ul className="mt-4 divide-y divide-border">
-            {MILESTONES.map((m) => (
-              <li key={m.label} className="flex items-center justify-between py-3 text-sm">
-                <span>{m.label}</span>
-                <span className="text-muted-foreground">{m.date}</span>
-              </li>
-            ))}
-          </ul>
+          <RecentMilestones className="mt-4" rowClassName="py-3" />
         </div>
       </div>
     </AppShell>
