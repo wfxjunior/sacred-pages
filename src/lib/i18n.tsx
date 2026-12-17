@@ -3608,6 +3608,31 @@ Object.assign(en, PERSONAL_EN);
 Object.assign(pt, PERSONAL_PT);
 Object.assign(es, PERSONAL_ES);
 
+const XMAS_EN: Dict = {
+  "xmas.eyebrow": "Christmas journey",
+  "xmas.day": "Day {n} of {total}",
+  "xmas.start": "Begin",
+  "xmas.complete": "Seven days complete",
+  "xmas.revisit": "Revisit",
+};
+const XMAS_PT: Dict = {
+  "xmas.eyebrow": "Jornada de Natal",
+  "xmas.day": "Dia {n} de {total}",
+  "xmas.start": "Começar",
+  "xmas.complete": "Sete dias concluídos",
+  "xmas.revisit": "Rever",
+};
+const XMAS_ES: Dict = {
+  "xmas.eyebrow": "Jornada de Navidad",
+  "xmas.day": "Día {n} de {total}",
+  "xmas.start": "Comenzar",
+  "xmas.complete": "Siete días completados",
+  "xmas.revisit": "Repasar",
+};
+Object.assign(en, XMAS_EN);
+Object.assign(pt, XMAS_PT);
+Object.assign(es, XMAS_ES);
+
 const dictionaries: Record<Locale, Dict> = { en, pt, es };
 
 export const LOCALES: { code: Locale; label: string; short: string }[] = [

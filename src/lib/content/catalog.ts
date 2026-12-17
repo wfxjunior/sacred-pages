@@ -15,12 +15,14 @@ import colMen from "@/assets/col-men.jpg";
 import colPrayer from "@/assets/col-prayer.jpg";
 import colPurpose from "@/assets/col-purpose.jpg";
 import colEverydayMan from "@/assets/col-everyday-man.jpg";
+import colChristmas from "@/assets/col-christmas.jpg.asset.json";
 
 // Presentation adapter: turns published database content into the exact shape
 // the existing cards and pages already render, so real data arrives without
 // touching the visual identity.
 
 const IMAGE_RULES: [RegExp, string][] = [
+  [/christmas|natal|navidad|advent/, colChristmas.url],
   [/proverbs-everyday-man|everyday-man/, colEverydayMan],
   [/women/, colWomen],
   [/parable/, colParables],

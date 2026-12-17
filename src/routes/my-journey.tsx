@@ -5,6 +5,7 @@ import { HeroPreview } from "@/components/site/HeroPreview";
 import { Button } from "@/components/ui/button";
 import { RecentMilestones } from "@/components/site/RecentMilestones";
 import { ContinueSection } from "@/components/site/ContinueSection";
+import { ChristmasCard } from "@/components/site/ChristmasCard";
 import { useContinue } from "@/lib/journey/useContinue";
 import { useTodayContent } from "@/lib/content/today";
 import { CatalogGrid } from "@/components/site/CatalogGrid";
@@ -58,6 +59,8 @@ function MyJourney() {
           </h1>
           <p className="mt-3 text-muted-foreground">{t("app.greeting.sub")}</p>
         </header>
+
+        <ChristmasCard />
 
         <section className="grid gap-8 lg:grid-cols-[1.15fr_1fr]">
           <div className="rounded-2xl border border-border bg-card p-6 md:p-8">
