@@ -2,7 +2,8 @@ import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
 import { useI18n } from "@/lib/i18n";
 import { Button } from "@/components/ui/button";
 import { useEffect, useState } from "react";
-import { LogOut, Menu, Settings, User, X } from "lucide-react";
+import { LogOut, Menu, Moon, Settings, Sun, User, X } from "lucide-react";
+import { useTheme } from "@/lib/theme";
 import { LumenaLogo } from "./LumenaLogo";
 import { useCurrentUser } from "@/lib/auth/useCurrentUser";
 import { authService } from "@/lib/auth/service";
@@ -25,6 +26,8 @@ export function Header() {
   const [scrolled, setScrolled] = useState(false);
   const user = useCurrentUser();
   const signedIn = !!user.userId;
+  const { resolved, setMode } = useTheme();
+  const isDark = resolved === "dark";
 
   async function handleSignOut() {
     try {
@@ -124,7 +127,7 @@ export function Header() {
 
   const headerBase = isHero
     ? `fixed top-0 z-50 w-full transition-all duration-300 ${
-        scrolled
+        scrolled || open
           ? "border-b border-[#E4E0D6] bg-white/80 backdrop-blur-xl dark:border-border dark:bg-background/85"
           : "bg-[#FCFBF8]/60 dark:bg-background/60"
       }`
@@ -301,6 +304,32 @@ export function Header() {
                 </div>
               );
             })}
+
+            <div className="-mx-5 sm:-mx-6">
+              <button
+                type="button"
+                role="switch"
+                aria-checked={isDark}
+                onClick={() => setMode(isDark ? "light" : "dark")}
+                className="flex h-14 w-full items-center gap-3 px-5 text-base text-muted-foreground transition hover:bg-secondary hover:text-foreground sm:px-6"
+              >
+                {isDark ? <Moon className="h-5 w-5" /> : <Sun className="h-5 w-5" />}
+                <span className="flex-1 text-left">{t("header.darkMode")}</span>
+                <span
+                  aria-hidden
+                  className={`relative h-7 w-12 shrink-0 rounded-full transition-colors ${
+                    isDark ? "bg-primary" : "bg-border"
+                  }`}
+                >
+                  <span
+                    className={`absolute top-1 left-1 h-5 w-5 rounded-full bg-background shadow-sm transition-transform ${
+                      isDark ? "translate-x-5" : ""
+                    }`}
+                  />
+                </span>
+              </button>
+              <div className="h-px bg-border/30" />
+            </div>
 
             <div className="mt-2 flex flex-col">
               {signedIn ? (
