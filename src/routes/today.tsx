@@ -713,7 +713,7 @@ function JourneyTabsContent() {
             {TODAY.reflection}
           </p>
           <textarea
-            placeholder="Write your reflection…"
+            placeholder={t("today.writeReflection")}
             className="min-h-32 w-full flex-1 rounded-md border border-border bg-background p-3 text-sm outline-none focus:border-primary"
           />
         </TabsContent>

@@ -1,4 +1,5 @@
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
+import { pickLocale } from "./locale-pick";
 
 export type Locale = "en" | "pt" | "es";
 
@@ -3650,15 +3651,19 @@ const LEGACY_KEY = "locale";
 
 function detect(): Locale {
   if (typeof window === "undefined") return "en";
-  // Only honour an explicit user choice. Old/legacy values are ignored so the
-  // first visit (or a visit after this change) always defaults to English.
-  const explicit = window.localStorage.getItem(STORAGE_KEY) as Locale | null;
-  if (explicit && explicit in dictionaries) return explicit;
   // Clean up the old key so it never leaks into future sessions.
   if (window.localStorage.getItem(LEGACY_KEY) !== null) {
     window.localStorage.removeItem(LEGACY_KEY);
   }
-  return "en";
+  // A link may name its language (?lang=pt); otherwise the reader's saved
+  // choice wins, then the device language, then English.
+  const { locale, persist } = pickLocale(Object.keys(dictionaries) as Locale[], {
+    linked: new URLSearchParams(window.location.search).get("lang"),
+    saved: window.localStorage.getItem(STORAGE_KEY),
+    device: window.navigator.languages ?? [window.navigator.language],
+  });
+  if (persist) window.localStorage.setItem(STORAGE_KEY, locale);
+  return locale;
 }
 
 export function I18nProvider({ children }: { children: ReactNode }) {
