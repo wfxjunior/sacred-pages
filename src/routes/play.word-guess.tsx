@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import { RequireAuth, PRIVATE_ROUTE_META } from "@/components/site/RequireAuth";
 import { createFileRoute } from "@tanstack/react-router";
 import { AppShell } from "@/components/site/AppShell";
 import { GameStage } from "@/components/games/GameStage";
@@ -17,6 +18,7 @@ import { GAME_REGISTRY } from "@/lib/games";
 export const Route = createFileRoute("/play/word-guess")({
   head: () => ({
     meta: [
+      PRIVATE_ROUTE_META,
       { title: "Word Guess — Lumena" },
       {
         name: "description",
@@ -25,7 +27,12 @@ export const Route = createFileRoute("/play/word-guess")({
       },
     ],
   }),
-  component: WordGuessPage,
+  // Playing needs an account: visitors are sent to sign in and brought back.
+  component: () => (
+    <RequireAuth>
+      <WordGuessPage />
+    </RequireAuth>
+  ),
 });
 
 const GAME = GAME_REGISTRY.word_guess;

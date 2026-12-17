@@ -16,7 +16,10 @@ import {
   Users,
   Feather,
   Settings,
+  HelpCircle,
 } from "lucide-react";
+import { GuidedTour } from "./GuidedTour";
+import { TOUR_START_EVENT, TOUR_TARGET_BY_PATH } from "@/lib/onboarding/tour";
 import { LumenaLogo } from "./LumenaLogo";
 import { NotificationsMenu } from "./NotificationsMenu";
 import { AccountMenu } from "./AccountMenu";
@@ -143,6 +146,7 @@ export function AppShell({
                           <Link
                             key={i.to}
                             to={i.to}
+                            data-tour={TOUR_TARGET_BY_PATH[i.to]}
                             title={collapsed ? i.label : undefined}
                             className={`flex items-center rounded-lg text-[13px] transition ${
                               collapsed ? "justify-center px-0 py-3" : "gap-3 px-2.5 py-2.5"
@@ -162,7 +166,10 @@ export function AppShell({
                 ))}
               </div>
             </nav>
-            <div className={`border-t border-border/50 py-3 ${collapsed ? "px-2" : "px-3"}`}>
+            <div
+              data-tour="account"
+              className={`border-t border-border/50 py-3 ${collapsed ? "px-2" : "px-3"}`}
+            >
               <div className="space-y-0.5">
                 <Link
                   to="/profile"
@@ -182,6 +189,15 @@ export function AppShell({
                 </Link>
               </div>
               <div className={`mt-2 flex items-center gap-1 ${collapsed ? "flex-col" : "justify-end"}`}>
+                <button
+                  type="button"
+                  onClick={() => window.dispatchEvent(new Event(TOUR_START_EVENT))}
+                  aria-label={t("tour.replay")}
+                  title={t("tour.replay")}
+                  className="grid h-11 w-11 shrink-0 place-items-center rounded-full text-muted-foreground transition hover:bg-secondary/60 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                >
+                  <HelpCircle className="h-[18px] w-[18px]" strokeWidth={1.5} />
+                </button>
                 <LanguageSelector />
                 <DarkModeToggle variant="compact" />
               </div>
@@ -205,6 +221,7 @@ export function AppShell({
               {/* Progress has no slot in the five-tab bar, so it lives here. */}
               <Link
                 to="/progress"
+                data-tour="progress"
                 aria-label={t("nav.progress")}
                 aria-current={pathname === "/progress" ? "page" : undefined}
                 className={`tap-scale grid h-10 w-10 shrink-0 place-items-center rounded-full transition-colors ${
@@ -213,7 +230,9 @@ export function AppShell({
               >
                 <Compass className="h-5 w-5" strokeWidth={1.6} />
               </Link>
-              <AccountMenu />
+              <span data-tour="account" className="inline-flex rounded-full">
+                <AccountMenu />
+              </span>
             </div>
           </header>
           <main
@@ -233,6 +252,7 @@ export function AppShell({
                 <Link
                   key={i.to}
                   to={i.to}
+                  data-tour={TOUR_TARGET_BY_PATH[i.to]}
                   onClick={() => haptics.tap()}
                   aria-current={active ? "page" : undefined}
                   className={`tap-scale relative flex min-h-[60px] flex-col items-center justify-center gap-1.5 text-[11px] transition-colors ${
@@ -252,6 +272,7 @@ export function AppShell({
             })}
           </nav>
           <InstallPrompt />
+          <GuidedTour />
         </div>
       </div>
     </div>

@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import { RequireAuth, PRIVATE_ROUTE_META } from "@/components/site/RequireAuth";
 import { createFileRoute } from "@tanstack/react-router";
 import { AppShell } from "@/components/site/AppShell";
 import { GameStage } from "@/components/games/GameStage";
@@ -27,6 +28,7 @@ const GAME = GAME_REGISTRY.finish_the_verse;
 export const Route = createFileRoute("/play/finish-the-verse")({
   head: () => ({
     meta: [
+      PRIVATE_ROUTE_META,
       { title: "Finish the Verse — Lumena" },
       {
         name: "description",
@@ -34,7 +36,12 @@ export const Route = createFileRoute("/play/finish-the-verse")({
       },
     ],
   }),
-  component: FinishTheVersePage,
+  // Playing needs an account: visitors are sent to sign in and brought back.
+  component: () => (
+    <RequireAuth>
+      <FinishTheVersePage />
+    </RequireAuth>
+  ),
 });
 
 function FinishTheVersePage() {

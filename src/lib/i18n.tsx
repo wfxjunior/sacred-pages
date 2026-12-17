@@ -1,4 +1,5 @@
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
+import { TOUR_EN, TOUR_ES, TOUR_PT } from "@/lib/onboarding/tour-copy";
 import { pickLocale } from "./locale-pick";
 
 export type Locale = "en" | "pt" | "es";
@@ -3691,6 +3692,10 @@ const XMAS_ES: Dict = {
 Object.assign(en, XMAS_EN);
 Object.assign(pt, XMAS_PT);
 Object.assign(es, XMAS_ES);
+
+Object.assign(en, TOUR_EN);
+Object.assign(pt, TOUR_PT);
+Object.assign(es, TOUR_ES);
 
 const dictionaries: Record<Locale, Dict> = { en, pt, es };
 

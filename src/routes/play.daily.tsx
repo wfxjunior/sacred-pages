@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import { RequireAuth, PRIVATE_ROUTE_META } from "@/components/site/RequireAuth";
 import {
   gameActionsClass,
   gameActionPrimaryClass,
@@ -31,6 +32,7 @@ const GAME = GAME_REGISTRY.daily_challenge;
 export const Route = createFileRoute("/play/daily")({
   head: () => ({
     meta: [
+      PRIVATE_ROUTE_META,
       { title: "Daily Challenge — Lumena" },
       {
         name: "description",
@@ -38,7 +40,12 @@ export const Route = createFileRoute("/play/daily")({
       },
     ],
   }),
-  component: DailyChallengePage,
+  // Playing needs an account: visitors are sent to sign in and brought back.
+  component: () => (
+    <RequireAuth>
+      <DailyChallengePage />
+    </RequireAuth>
+  ),
 });
 
 function DailyChallengePage() {

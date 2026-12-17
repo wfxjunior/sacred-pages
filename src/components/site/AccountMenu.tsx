@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
-import { Feather, Heart, Settings, User, Users } from "lucide-react";
+import { Feather, Heart, HelpCircle, Settings, User, Users } from "lucide-react";
 import {
   Sheet,
   SheetClose,
@@ -15,6 +15,7 @@ import { LanguageSelector } from "./LanguageSelector";
 import { useCurrentUser } from "@/lib/auth/useCurrentUser";
 import { useI18n } from "@/lib/i18n";
 import { haptics } from "@/lib/mobile/haptics";
+import { TOUR_START_EVENT } from "@/lib/onboarding/tour";
 
 /** Mobile account sheet: secondary destinations and immediate preferences,
  * without crowding the app's top bar. */
@@ -97,6 +98,19 @@ export function AccountMenu() {
               </SheetClose>
             );
           })}
+          <button
+            type="button"
+            onClick={() => {
+              haptics.tap();
+              setOpen(false);
+              // Let the sheet close first so the tour can point at the menu.
+              window.setTimeout(() => window.dispatchEvent(new Event(TOUR_START_EVENT)), 350);
+            }}
+            className="flex min-h-12 w-full items-center gap-3 rounded-xl px-3 text-left text-[15px] text-muted-foreground transition hover:bg-secondary/60 hover:text-foreground"
+          >
+            <HelpCircle className="h-[18px] w-[18px] shrink-0" strokeWidth={1.6} aria-hidden="true" />
+            {t("tour.replay")}
+          </button>
         </nav>
       </SheetContent>
     </Sheet>

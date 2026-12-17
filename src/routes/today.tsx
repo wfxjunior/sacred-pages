@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { RequireAuth, PRIVATE_ROUTE_META } from "@/components/site/RequireAuth";
 import { AppShell } from "@/components/site/AppShell";
 import { WordSearch } from "@/components/site/WordSearch";
 import { usePreferences } from "@/lib/preferences";
@@ -16,6 +17,8 @@ import {
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
 import { dayVariant, useTodayContent, useTodayLoading } from "@/lib/content/today";
+import { dateKey } from "@/lib/content/word-history";
+import { RESUME_KEY, parseResume, type PuzzleResume } from "@/lib/puzzle/resume-session";
 import { JourneyThemePicker } from "@/components/site/JourneyThemePicker";
 import { useI18n } from "@/lib/i18n";
 import { journeyApi } from "@/lib/journey/api";
@@ -53,6 +56,7 @@ export const Route = createFileRoute("/today")({
   validateSearch: (input: Record<string, unknown>) => todaySearchSchema.parse(input),
   head: () => ({
     meta: [
+      PRIVATE_ROUTE_META,
       { title: "Today's Journey — Lumena" },
       {
         name: "description",
@@ -68,7 +72,12 @@ export const Route = createFileRoute("/today")({
       { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
-  component: Today,
+  // Playing needs an account: visitors are sent to sign in and brought back.
+  component: () => (
+    <RequireAuth>
+      <Today />
+    </RequireAuth>
+  ),
 });
 
 function Today() {
@@ -97,12 +106,49 @@ function Today() {
   // Full regeneration: brand-new draw + brand-new grid, with no carry-over of
   // found words, timer or saved progress from the previous puzzle.
   const [puzzleSession, setPuzzleSession] = useState("s0");
+  // The words of a puzzle the reader left unfinished, for the difficulty it
+  // was played on: coming back reopens that puzzle instead of a new draw.
+  const [pinned, setPinned] = useState<{ difficulty: string; words: string[] } | null>(null);
+  const journeyKeyRef = useRef("daily");
+  const forgetResume = () => {
+    setPinned(null);
+    try {
+      window.localStorage.removeItem(RESUME_KEY);
+    } catch {
+      /* storage unavailable */
+    }
+  };
   const regenerate = () => {
+    forgetResume();
     setWordVariant((v) => v + 1 + Math.floor(Math.random() * 997));
     setPuzzleSession(`s${Date.now().toString(36)}`);
   };
   useEffect(() => {
     // Runs after hydration (SSR renders the daily draw) to avoid a mismatch.
+    const journeyKey = new URLSearchParams(window.location.search).get("journey") ?? "daily";
+    journeyKeyRef.current = journeyKey;
+    let resume: PuzzleResume | null = null;
+    try {
+      resume = parseResume(window.localStorage.getItem(RESUME_KEY), {
+        day: dateKey(),
+        journey: journeyKey,
+      });
+    } catch {
+      resume = null;
+    }
+    const level = resume?.difficulty;
+    if (
+      resume &&
+      (level === "gentle" || level === "balanced" || level === "challenging" || level === "expert")
+    ) {
+      // An unfinished puzzle from earlier today: same words, layout and finds.
+      setDifficultyTouched(true);
+      setDifficulty(level);
+      setPinned({ difficulty: level, words: resume.words });
+      setWordVariant(resume.variant);
+      setPuzzleSession(resume.session);
+      return;
+    }
     let next = 1;
     try {
       const raw = Number(window.localStorage.getItem("lumena:wordVariant") ?? "0");
@@ -115,7 +161,44 @@ function Today() {
     // New layout on every load too, so a word never keeps the same cells.
     setPuzzleSession(`s${next}`);
   }, []);
-  const TODAY = useTodayContent(difficulty, wordVariant);
+  const TODAY = useTodayContent(
+    difficulty,
+    wordVariant,
+    pinned?.difficulty === difficulty ? pinned.words : null,
+  );
+  // Which layout is on screen, so only one puzzle is mounted: two copies
+  // sharing one save would overwrite each other's progress.
+  const [wide, setWide] = useState<boolean | null>(null);
+  useEffect(() => {
+    const query = window.matchMedia("(min-width: 768px)");
+    const update = () => setWide(query.matches);
+    update();
+    query.addEventListener("change", update);
+    return () => query.removeEventListener("change", update);
+  }, []);
+  const todayWordsKey = TODAY.words.join(" ");
+  const saveProgress = (found: number, total: number) => {
+    if (found <= 0) return;
+    try {
+      if (found >= total) {
+        window.localStorage.removeItem(RESUME_KEY);
+        return;
+      }
+      const record: PuzzleResume = {
+        day: dateKey(),
+        journey: journeyKeyRef.current,
+        session: puzzleSession,
+        variant: wordVariant,
+        difficulty,
+        words: todayWordsKey.split(" "),
+        found,
+        total,
+      };
+      window.localStorage.setItem(RESUME_KEY, JSON.stringify(record));
+    } catch {
+      /* storage unavailable — the puzzle simply is not resumed */
+    }
+  };
   const loading = useTodayLoading();
   const [complete, setComplete] = useState(false);
   const [panelHidden, setPanelHidden] = useState(false);
@@ -134,6 +217,7 @@ function Today() {
       difficulty,
       elapsedMs: Date.now() - startedAtRef.current,
     });
+    forgetResume();
     setComplete(true);
   };
 
@@ -220,8 +304,10 @@ function Today() {
           }`}
         >
           <div className="flex min-h-0 min-w-0 justify-center overflow-y-auto">
+            {wide !== false && (
             <WordSearch
               key={`${puzzleSession}:${difficulty}`}
+              onProgress={saveProgress}
               words={TODAY.words}
               size={sizes[difficulty]}
               stacked
@@ -233,6 +319,7 @@ function Today() {
               devotional={TODAY.devotional}
               prayer={TODAY.prayer}
             />
+            )}
           </div>
 
           {panelHidden ? (
@@ -273,8 +360,10 @@ function Today() {
         </div>
 
         <div className="min-h-0 flex-1 px-2 pb-2">
+          {wide !== true && (
           <WordSearch
             key={`${puzzleSession}:${difficulty}`}
+            onProgress={saveProgress}
             words={TODAY.words}
             size={sizes[difficulty]}
             fullBleed
@@ -286,6 +375,7 @@ function Today() {
             devotional={TODAY.devotional}
             prayer={TODAY.prayer}
           />
+          )}
         </div>
 
         <MobileContentSheet />

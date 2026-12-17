@@ -63,6 +63,7 @@ export function WordSearch({
   onShuffleWords,
   onComplete,
   sessionKey,
+  onProgress,
   reference,
   devotional,
   prayer,
@@ -80,6 +81,8 @@ export function WordSearch({
   onComplete?: () => void;
   /** Changing this starts a clean session: saved progress is not reused. */
   sessionKey?: string;
+  /** Reports how many words are found, once saved progress has been read. */
+  onProgress?: (found: number, total: number) => void;
   /** The day's passage reference, devotional and prayer — the quiet page the
    * completion banner ends with, same sequence as every other game. */
   reference?: string;
@@ -254,6 +257,9 @@ export function WordSearch({
   useEffect(() => {
     if (hydratedKey !== storageKey) return;
     const flush = () => {
+      // A copy that is not on screen must never write over the one in use.
+      const node = expandedGridRef.current ?? gridRef.current;
+      if (node && node.getClientRects().length === 0) return;
       const s = latestRef.current;
       const total = s.startedAt != null ? s.elapsedMs + (Date.now() - s.startedAt) : s.elapsedMs;
       persist({
@@ -282,6 +288,13 @@ export function WordSearch({
       flush();
     };
   }, [persist, storageKey, hydratedKey]);
+
+  const onProgressRef = useRef(onProgress);
+  onProgressRef.current = onProgress;
+  useEffect(() => {
+    if (hydratedKey !== storageKey) return;
+    onProgressRef.current?.(found.length, playableWords.length);
+  }, [hydratedKey, storageKey, found.length, playableWords.length]);
 
   const shuffleGrid = useCallback(() => {
     onShuffleWords?.();

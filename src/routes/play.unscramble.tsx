@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import { RequireAuth, PRIVATE_ROUTE_META } from "@/components/site/RequireAuth";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { AppShell } from "@/components/site/AppShell";
 import { GameStage } from "@/components/games/GameStage";
@@ -39,6 +40,7 @@ const FALLBACK_WORDS = [
 export const Route = createFileRoute("/play/unscramble")({
   head: () => ({
     meta: [
+      PRIVATE_ROUTE_META,
       { title: "Unscramble — Lumena" },
       {
         name: "description",
@@ -47,7 +49,12 @@ export const Route = createFileRoute("/play/unscramble")({
       },
     ],
   }),
-  component: UnscramblePage,
+  // Playing needs an account: visitors are sent to sign in and brought back.
+  component: () => (
+    <RequireAuth>
+      <UnscramblePage />
+    </RequireAuth>
+  ),
 });
 
 function UnscramblePage() {

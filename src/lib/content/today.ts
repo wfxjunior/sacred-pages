@@ -4,6 +4,7 @@ import { TODAY } from "@/lib/mock-data";
 import { useDailyJourney, useJourneyBySlug } from "./catalog";
 import type { DifficultyLevel } from "./types";
 import { dateKey, lastDraw, recentWords, rememberLastDraw, rememberWords } from "./word-history";
+import { pinnedDraw } from "@/lib/puzzle/resume-session";
 
 export type TodayContent = typeof TODAY;
 
@@ -147,39 +148,54 @@ export type TodayContentWithIdentity = TodayContent & {
 export function useTodayContent(
   difficulty: DifficultyLevel = "gentle",
   variant: number = dayVariant(),
+  /** Words of a puzzle the reader left unfinished: reused as-is, so coming
+   * back reopens the same puzzle instead of a new draw. */
+  pinned?: readonly string[] | null,
 ): TodayContentWithIdentity {
   const slug = useSelectedJourneySlug();
   const daily = useDailyJourney();
   const selected = useJourneyBySlug(slug);
   const data = slug ? selected.data : daily.data;
 
+  const pinnedKey = pinned?.join(" ") ?? "";
   const content = useMemo(() => {
+    const pinnedList = pinnedKey ? pinnedKey.split(" ") : null;
     if (!data) {
       const identity = "gratitude-that-transforms";
       return {
         ...TODAY,
         journeyId: null,
         collectionId: null,
-        words: wordsFor(
-          FALLBACK_WORDS,
-          difficulty,
-          variant,
-          identity,
-          recentWords(identity, difficulty),
-          lastDraw(identity, difficulty),
-        ),
+        words:
+          pinnedDraw(
+            FALLBACK_WORDS.map((w) => w.display),
+            pinnedList,
+          ) ??
+          wordsFor(
+            FALLBACK_WORDS,
+            difficulty,
+            variant,
+            identity,
+            recentWords(identity, difficulty),
+            lastDraw(identity, difficulty),
+          ),
       };
     }
     const scripture = data.scripture[0];
     const identity = data.slug ?? data.id ?? data.title;
-    const words = wordsFor(
-      data.words,
-      difficulty,
-      variant,
-      identity,
-      recentWords(identity, difficulty),
-      lastDraw(identity, difficulty),
-    );
+    const words =
+      pinnedDraw(
+        data.words.map((w) => w.display),
+        pinnedList,
+      ) ??
+      wordsFor(
+        data.words,
+        difficulty,
+        variant,
+        identity,
+        recentWords(identity, difficulty),
+        lastDraw(identity, difficulty),
+      );
     return {
       title: data.title,
       reference: scripture?.display_reference ?? data.subtitle ?? "",
@@ -191,7 +207,7 @@ export function useTodayContent(
       journeyId: data.id ?? null,
       collectionId: data.collectionId ?? null,
     };
-  }, [data, difficulty, variant]);
+  }, [data, difficulty, variant, pinnedKey]);
 
   const identity = data?.slug ?? data?.id ?? data?.title ?? "gratitude-that-transforms";
   const drawn = content.words.join(" ");
