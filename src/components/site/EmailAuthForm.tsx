@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from "react";
+import { useRef, useState, type FormEvent } from "react";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { toast } from "sonner";
 import { MailCheck } from "lucide-react";
@@ -8,6 +8,8 @@ import { authService } from "@/lib/auth/service";
 import { useI18n } from "@/lib/i18n";
 import { takeIntendedPath } from "@/lib/auth/redirect";
 import { authErrorKey } from "@/lib/auth/error-keys";
+import { canSubmit } from "@/lib/auth/human-check";
+import { HumanCheck, type HumanCheckHandle } from "@/components/site/HumanCheck";
 
 export function EmailAuthForm({ mode }: { mode: "signin" | "signup" }) {
   const { t } = useI18n();
@@ -17,6 +19,8 @@ export function EmailAuthForm({ mode }: { mode: "signin" | "signup" }) {
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const [humanToken, setHumanToken] = useState<string | null>(null);
+  const humanCheck = useRef<HumanCheckHandle>(null);
   // Signup with email confirmation returns no session; the reader must see a
   // persistent "check your email" state, not a toast that slips by while the
   // form silently stays put.
@@ -29,6 +33,10 @@ export function EmailAuthForm({ mode }: { mode: "signin" | "signup" }) {
       toast.error(t("auth.password") + " ≥ 6");
       return;
     }
+    if (!canSubmit(humanToken)) {
+      setErrorMsg(t("auth.humanCheckPending"));
+      return;
+    }
     setLoading(true);
     const result =
       mode === "signup"
@@ -36,9 +44,12 @@ export function EmailAuthForm({ mode }: { mode: "signin" | "signup" }) {
             email: email.trim(),
             password,
             displayName: name.trim() || undefined,
+            captchaToken: humanToken,
           })
-        : await authService.signIn({ email: email.trim(), password });
+        : await authService.signIn({ email: email.trim(), password, captchaToken: humanToken });
     setLoading(false);
+    // Tokens are single-use, so every attempt needs a fresh one.
+    humanCheck.current?.reset();
     if (!result.ok) {
       const friendly =
         result.error.code === "config/not-configured"
@@ -122,6 +133,7 @@ export function EmailAuthForm({ mode }: { mode: "signin" | "signup" }) {
           className="h-11 rounded-xl bg-card"
         />
       </label>
+      <HumanCheck ref={humanCheck} onToken={setHumanToken} />
       <Button type="submit" disabled={loading} className="h-11 w-full rounded-full">
         {loading ? "…" : t("auth.continue")}
       </Button>

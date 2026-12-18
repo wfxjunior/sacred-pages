@@ -8,6 +8,7 @@ export type AppErrorCode =
   | "auth/user-already-exists"
   | "auth/weak-password"
   | "auth/rate-limited"
+  | "auth/human-check"
   | "auth/unknown"
   | "network/unavailable"
   // Content platform (Phase 2)

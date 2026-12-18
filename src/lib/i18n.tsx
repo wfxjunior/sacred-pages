@@ -3693,6 +3693,22 @@ Object.assign(en, XMAS_EN);
 Object.assign(pt, XMAS_PT);
 Object.assign(es, XMAS_ES);
 
+const HUMAN_EN: Dict = {
+  "auth.humanCheckPending": "Just a moment — we're confirming you're not a robot.",
+  "auth.errorHumanCheck": "We couldn't confirm you're not a robot. Please try again.",
+};
+const HUMAN_PT: Dict = {
+  "auth.humanCheckPending": "Só um instante — estamos confirmando que você não é um robô.",
+  "auth.errorHumanCheck": "Não conseguimos confirmar que você não é um robô. Tente de novo.",
+};
+const HUMAN_ES: Dict = {
+  "auth.humanCheckPending": "Un momento: estamos confirmando que no eres un robot.",
+  "auth.errorHumanCheck": "No pudimos confirmar que no eres un robot. Inténtalo de nuevo.",
+};
+Object.assign(en, HUMAN_EN);
+Object.assign(pt, HUMAN_PT);
+Object.assign(es, HUMAN_ES);
+
 Object.assign(en, TOUR_EN);
 Object.assign(pt, TOUR_PT);
 Object.assign(es, TOUR_ES);

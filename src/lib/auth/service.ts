@@ -2,6 +2,7 @@ import type { Session, User } from "@supabase/supabase-js";
 import { getSupabaseClient, isSupabaseConfigured } from "@/lib/supabase/client";
 import { AppError, type AppErrorCode } from "@/lib/errors";
 import { logger } from "@/lib/logger";
+import { captchaOptions } from "@/lib/auth/human-check";
 
 // The ONLY module allowed to call supabase.auth.*. UI code talks to this
 // service and receives typed results — switching providers or adding OAuth
@@ -15,7 +16,8 @@ export type AuthActionResult = { ok: true } | { ok: false; error: AppError };
 function mapAuthError(message: string, status?: number): AppError {
   const normalized = message.toLowerCase();
   let code: AppErrorCode = "auth/unknown";
-  if (normalized.includes("invalid login credentials")) code = "auth/invalid-credentials";
+  if (normalized.includes("captcha")) code = "auth/human-check";
+  else if (normalized.includes("invalid login credentials")) code = "auth/invalid-credentials";
   else if (normalized.includes("email not confirmed")) code = "auth/email-not-confirmed";
   else if (normalized.includes("already registered") || normalized.includes("already exists"))
     code = "auth/user-already-exists";
@@ -39,6 +41,7 @@ export const authService = {
     email: string;
     password: string;
     displayName?: string;
+    captchaToken?: string | null;
   }): Promise<AuthResult> {
     if (!isSupabaseConfigured()) return { ok: false, error: notConfigured() };
     const { data, error } = await getSupabaseClient().auth.signUp({
@@ -47,6 +50,7 @@ export const authService = {
       options: {
         emailRedirectTo: typeof window !== "undefined" ? window.location.origin : undefined,
         data: input.displayName ? { display_name: input.displayName } : undefined,
+        ...captchaOptions(input.captchaToken),
       },
     });
     if (error) return { ok: false, error: mapAuthError(error.message, error.status) };
@@ -54,9 +58,17 @@ export const authService = {
     return { ok: true, user: data.user, session: data.session };
   },
 
-  async signIn(input: { email: string; password: string }): Promise<AuthResult> {
+  async signIn(input: {
+    email: string;
+    password: string;
+    captchaToken?: string | null;
+  }): Promise<AuthResult> {
     if (!isSupabaseConfigured()) return { ok: false, error: notConfigured() };
-    const { data, error } = await getSupabaseClient().auth.signInWithPassword(input);
+    const { data, error } = await getSupabaseClient().auth.signInWithPassword({
+      email: input.email,
+      password: input.password,
+      options: captchaOptions(input.captchaToken),
+    });
     if (error) return { ok: false, error: mapAuthError(error.message, error.status) };
     return { ok: true, user: data.user, session: data.session };
   },
@@ -68,9 +80,16 @@ export const authService = {
     return { ok: true };
   },
 
-  async requestPasswordReset(email: string, redirectTo?: string): Promise<AuthActionResult> {
+  async requestPasswordReset(
+    email: string,
+    redirectTo?: string,
+    captchaToken?: string | null,
+  ): Promise<AuthActionResult> {
     if (!isSupabaseConfigured()) return { ok: false, error: notConfigured() };
-    const { error } = await getSupabaseClient().auth.resetPasswordForEmail(email, { redirectTo });
+    const { error } = await getSupabaseClient().auth.resetPasswordForEmail(email, {
+      redirectTo,
+      ...captchaOptions(captchaToken),
+    });
     if (error) {
       // Do not reveal account existence — log server-side signal, return ok.
       logger.warn("password reset request failed", { status: error.status });

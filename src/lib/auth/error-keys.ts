@@ -14,6 +14,8 @@ export function authErrorKey(code: AppErrorCode): string {
       return "auth.errorWeakPassword";
     case "auth/rate-limited":
       return "auth.errorRateLimited";
+    case "auth/human-check":
+      return "auth.errorHumanCheck";
     default:
       return "auth.errorUnknown";
   }
