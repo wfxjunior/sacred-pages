@@ -5,7 +5,7 @@
 // configured. The matching secret key never lives in this repository: it is
 // entered in the backend's authentication settings, which is what actually
 // rejects requests that arrive without a valid token.
-export const TURNSTILE_SITE_KEY: string = "";
+export const TURNSTILE_SITE_KEY: string = "0x4AAAAAAG1Jr1m_NzuyR7-N";
 
 export function humanCheckEnabled(siteKey: string = TURNSTILE_SITE_KEY): boolean {
   return siteKey.trim().length > 0;
